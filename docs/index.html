@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORF Workbook - assess against the Central Bank of Kuwait Cyber and Operational Resilience Framework</title>
+<meta name="description" content="A free, offline workbook for self assessing against the CBK Cyber and Operational Resilience Framework (CORF). Applicability, control compliance, sub domain maturity, and roll up scoring, all in your browser.">
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --ink:#12203a; --muted:#5b6b86; --faint:#8a99b3;
+  --line:#e2e8f2; --line2:#cdd8ea; --accent:#0e7c86; --accent2:#0a5b63; --accent-soft:#0e7c8614;
+  --ok:#16855f; --warn:#b7791f;
+  --l1:#c0392b; --l2:#d98324; --l3:#0e7c86; --l4:#2563b6; --l5:#5b3fb0;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:#ffffffe8;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1060px;margin:0 auto;padding:0 22px;height:60px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;font-size:17px} .brand span{color:var(--accent)}
+.brand small{display:block;font-weight:500;font-size:10px;color:var(--faint);letter-spacing:.3px;margin-top:-3px}
+.nav .links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav .links a{color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px}
+.nav .links a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.btn{display:inline-block;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:10px}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent2);color:#fff}
+
+/* hero */
+.hero{padding:64px 0 46px;text-align:center}
+.kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;background:var(--accent-soft);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.hero h1{font-size:44px;line-height:1.1;letter-spacing:-.5px;margin-bottom:18px;max-width:820px;margin-inline:auto}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .fineprint{margin-top:20px;font-size:13px;color:var(--faint)}
+
+/* stat strip */
+.strip{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 10px}
+.strip>div{flex:1 1 120px}
+.strip div{background:var(--panel);padding:20px 16px;text-align:center}
+.strip b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
+.strip small{color:var(--muted);font-size:12.5px}
+
+
+section{padding:52px 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head .eyebrow{font-size:12.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.sec-head h2{font-size:31px;line-height:1.15;letter-spacing:-.3px;margin-bottom:12px}
+.sec-head p{font-size:17px;color:var(--muted)}
+
+/* what is corf cards */
+.cards{display:flex;flex-wrap:wrap;gap:16px}
+.cards>*{flex:1 1 280px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.card p{color:var(--muted);font-size:14.5px}
+.tagc{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:20px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.step>.num{flex:none}
+.step .num{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:17px;margin-bottom:5px}
+.step p{color:var(--muted);font-size:14.5px}
+.step p code{font-family:var(--mono);font-size:12.5px;background:#eef3f8;padding:2px 6px;border-radius:5px;color:var(--ink)}
+
+/* maturity scale */
+.scale{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.scale>*{flex:1 1 130px}
+
+.lv{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.lv .b{width:30px;height:30px;border-radius:8px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:10px}
+.lv[data-l="1"] .b{background:var(--l1)} .lv[data-l="2"] .b{background:var(--l2)} .lv[data-l="3"] .b{background:var(--l3)}
+.lv[data-l="4"] .b{background:var(--l4)} .lv[data-l="5"] .b{background:var(--l5)}
+.lv h4{font-size:14px;margin-bottom:4px} .lv p{font-size:12.5px;color:var(--muted)}
+.gate{margin-top:20px;background:#fff8ec;border:1px solid #f0dcae;color:#7a5a17;border-radius:12px;padding:16px 18px;font-size:14.5px}
+.gate b{color:#5f4713}
+
+/* rollup diagram */
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.flow .node{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:12px 18px;text-align:center;font-weight:600;font-size:14px}
+.flow .node small{display:block;color:var(--faint);font-weight:400;font-size:11.5px}
+.flow .arr{color:var(--accent);font-weight:800;font-size:18px}
+
+.split{display:flex;flex-wrap:wrap;gap:16px}
+.split>*{flex:1 1 340px}
+
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.feat h3{font-size:16px;margin-bottom:7px;display:flex;gap:9px;align-items:center}
+.feat p{color:var(--muted);font-size:14.5px}
+.ic{width:22px;height:22px;flex:none;color:var(--accent)}
+
+.privacy{background:linear-gradient(180deg,#0e7c860a,#0e7c8603);border:1px solid #0e7c8622;border-radius:16px;padding:34px;text-align:center}
+.privacy h2{font-size:26px;margin-bottom:10px}
+.privacy p{color:var(--muted);max-width:640px;margin:0 auto;font-size:16px}
+
+.endcta{text-align:center;padding:56px 0}
+.endcta h2{font-size:30px;margin-bottom:14px}
+.endcta p{color:var(--muted);margin-bottom:24px;font-size:17px}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--muted)}
+.disc{max-width:1060px;margin:0 auto;padding:0 22px 40px}
+.disc p{color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px;line-height:1.6}
+</style></head>
+<body>
+
+<header><div class="nav">
+  <div class="brand">CORF <span>Workbook</span><small>Cyber and Operational Resilience Framework</small></div>
+  <div class="links">
+    <a href="#what">The framework</a>
+    <a href="#how">How to use it</a>
+    <a href="#scoring">Scoring</a>
+    <a class="btn btn-p" href="workbook.html">Open the workbook</a>
+  </div>
+</div></header>
+
+<div class="hero wrap">
+  <div class="kicker">Central Bank of Kuwait · CORF v1.0</div>
+  <h1>Assess your bank against the <em>CORF</em>, without a spreadsheet</h1>
+  <p class="lead">A free, offline workbook for the Central Bank of Kuwait Cyber and Operational Resilience Framework. Declare what applies, mark every control, set your maturity, and let it roll the scores up the way CBK specifies. Your data never leaves the browser.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="workbook.html">Open the workbook</a>
+    <a class="btn" href="#how">See how it works</a>
+  </div>
+  <div class="fineprint">No sign up. No server. One HTML file you can run offline.</div>
+</div>
+
+<div class="wrap">
+  <div class="strip">
+    <div><b>3</b><small>control baselines</small></div>
+    <div><b>876</b><small>controls</small></div>
+    <div><b>93</b><small>sub domains</small></div>
+    <div><b>5</b><small>maturity levels</small></div>
+  </div>
+</div>
+
+<!-- WHAT -->
+<section id="what"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">What you are assessing</div>
+    <h2>The CORF, in brief</h2>
+    <p>Issued in December 2025, the CORF is CBK's resilience first successor to the 2020 Cybersecurity Framework. It is mandatory for every entity CBK regulates, from local and foreign banks to exchange, finance, and e payment companies. Its requirements live in three control baselines.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3><span class="tagc">CRB</span> Cyber Resilience</h3><p>Six domains covering governance, technology and operations, third party risk, emerging technology, payments, and operational resilience. The largest baseline at 519 controls.</p></div>
+    <div class="card"><h3><span class="tagc">ORB</span> Operational Resilience</h3><p>Eight domains for continuity, recovery, and crisis management, so critical services survive disruption. 146 controls.</p></div>
+    <div class="card"><h3><span class="tagc">TPRM</span> Third Party Risk</h3><p>Thirteen domains for the full life of a vendor relationship, from due diligence and contracts to exit and cross border data. 211 controls.</p></div>
+  </div>
+  <div class="split" style="margin-top:16px">
+    <div class="feat"><h3>Two layers of assessment</h3><p>Every control is rated Compliant, Non compliant, or Not applicable against a test of design and a test of effectiveness. Separately, each sub domain gets a maturity level from one to five. Compliance tells you what is in place; maturity tells you how deeply it is embedded.</p></div>
+    <div class="feat"><h3>Applicability and tiering</h3><p>Before assessing, an entity files a Statement of Applicability declaring which domains and sub domains apply. CBK also profiles each entity's inherent risk across eleven dimensions to place it in a supervisory tier that sets how often it is assessed.</p></div>
+  </div>
+</div></section>
+
+<!-- HOW -->
+<section id="how" style="background:#eef2f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Using the workbook</div>
+    <h2>Five steps, start to finish</h2>
+    <p>Open the workbook and work top to bottom through the tabs. Everything saves in your browser as you go.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div>
+      <h3>Set what applies (Applicability tab)</h3>
+      <p>Go through each domain and sub domain and mark it Applicable or Not applicable, adding a justification wherever it does not apply. This mirrors the CORF Statement of Applicability. Anything you mark Not applicable drops out of every score, so your results reflect only what your entity actually does.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div>
+      <h3>Assess each control (Assess tab)</h3>
+      <p>Pick a sub domain from the tree on the left. For each control, choose <code>Compliant</code>, <code>Non compliant</code>, or <code>N/A</code>, and drop the supporting evidence into the note beside it. The tree shows your progress and colours each sub domain by how compliant it is, so you always know what is left.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div>
+      <h3>Set the maturity level (Assess tab)</h3>
+      <p>At the top of each sub domain, choose a maturity level from one to five with a short rationale. The workbook enforces the CORF rule for you: you cannot select Baseline or higher until every applicable control in that sub domain is compliant. Until then, levels three, four, and five stay locked.</p>
+    </div></div>
+    <div class="step"><div class="num">4</div><div>
+      <h3>Read the roll up (Dashboard tab)</h3>
+      <p>The dashboard aggregates everything: overall compliance and maturity, a compliance bar for every domain, and a maturity radar for each baseline. It is the view that shows where your posture is strong and where the gaps concentrate.</p>
+    </div></div>
+    <div class="step"><div class="num">5</div><div>
+      <h3>Export and back up (Data tab)</h3>
+      <p>Export your assessment to a JSON file to keep it safe, move it to another machine, or hand it to a colleague or assessor. Import brings it back. You can also print the whole thing to a clean PDF for your records.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- SCORING -->
+<section id="scoring"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">How the numbers work</div>
+    <h2>Compliance and maturity, rolled up</h2>
+    <p>The workbook computes scores exactly the way the CORF describes, so what you see matches how CBK reads an assessment.</p>
+  </div>
+
+  <div class="split">
+    <div class="feat">
+      <h3>Compliance</h3>
+      <p>A sub domain's compliance is the share of its applicable controls marked compliant. Not applicable controls are left out of the sum. Domain compliance is the average across its sub domains, and the overall score is the average across domains.</p>
+      <div class="flow">
+        <div class="node">Control<small>C / NC / NA</small></div><div class="arr">→</div>
+        <div class="node">Sub domain<small>percent compliant</small></div><div class="arr">→</div>
+        <div class="node">Domain<small>average</small></div><div class="arr">→</div>
+        <div class="node">Overall<small>average</small></div>
+      </div>
+    </div>
+    <div class="feat">
+      <h3>Maturity</h3>
+      <p>You set a level from one to five for each sub domain. Domain maturity is the average of its sub domains, and overall maturity is the average across domains. The scale is progressive, so higher levels require demonstrable achievement of the ones below.</p>
+      <div class="scale">
+        <div class="lv" data-l="1"><div class="b">1</div><h4>Initial</h4></div>
+        <div class="lv" data-l="2"><div class="b">2</div><h4>Ad hoc</h4></div>
+        <div class="lv" data-l="3"><div class="b">3</div><h4>Baseline</h4></div>
+        <div class="lv" data-l="4"><div class="b">4</div><h4>Advanced</h4></div>
+        <div class="lv" data-l="5"><div class="b">5</div><h4>Innovative</h4></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate">
+    <b>The gate that keeps scores honest.</b> A sub domain cannot be rated Baseline (level 3) or higher until it is fully compliant with every applicable control. The workbook locks those levels until you get there, so maturity is grounded in practice rather than aspiration. It is the single rule people most often miss in a spreadsheet.
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="scale">
+      <div class="lv" data-l="1"><div class="b" style="background:var(--l1)">1</div><h4>Initial</h4><p>Reactive, informal, undocumented.</p></div>
+      <div class="lv" data-l="2"><div class="b" style="background:var(--l2)">2</div><h4>Ad hoc</h4><p>Partial, inconsistent, siloed.</p></div>
+      <div class="lv" data-l="3"><div class="b" style="background:var(--l3)">3</div><h4>Baseline</h4><p>Documented, risk based, measured.</p></div>
+      <div class="lv" data-l="4"><div class="b" style="background:var(--l4)">4</div><h4>Advanced</h4><p>Automated, integrated, proactive.</p></div>
+      <div class="lv" data-l="5"><div class="b" style="background:var(--l5)">5</div><h4>Innovative</h4><p>Anticipatory, intelligence led, real time.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRIVACY -->
+<section style="padding-top:20px"><div class="wrap">
+  <div class="privacy">
+    <h2>Your data stays with you</h2>
+    <p>The workbook is a single HTML file that runs entirely in your browser. There is no server, no account, and no telemetry. Nothing you type is ever transmitted anywhere. Save it locally and use it on an air gapped machine if you like. For a bank handling a regulatory self assessment, that matters.</p>
+  </div>
+</div></section>
+
+<!-- END CTA -->
+<div class="endcta wrap">
+  <h2>Ready to start?</h2>
+  <p>Open the workbook and begin with the Applicability tab.</p>
+  <div class="cta"><a class="btn btn-p" href="workbook.html">Open the workbook</a>
+  <a class="btn" href="corf-catalog.json">Download the control catalog (JSON)</a></div>
+</div>
+
+<footer><div class="wrap">
+  <div>CORF Workbook · an independent, open tool for the CBK Cyber and Operational Resilience Framework</div>
+  <div><a href="https://github.com/SiteQ8/CORF">Source on GitHub</a></div>
+</div></footer>
+
+<div class="disc"><p>
+  This workbook is an independent, open source aid built to help entities work through the CBK Cyber and Operational Resilience Framework. It encodes the assessment methodology described in the framework (control level compliance, sub domain maturity, and the roll up from sub domain to domain to overall). It is not affiliated with, endorsed by, or produced by the Central Bank of Kuwait, and it is not the official CORF toolkit nor a substitute for a CBK approved assessor. The control catalog is extracted programmatically from the published CORF v1.0 document; 874 of the 876 controls are captured and it should be validated against the source before formal use. Always refer to the official CORF documents for authoritative requirements.
+</p></div>
+
+</body></html>
