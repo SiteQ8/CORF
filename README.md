@@ -27,7 +27,8 @@ Everything runs in your browser. There is no server, no account, and no telemetr
 2. **Assess** - for each control, choose Compliant, Non compliant, or Not applicable, and record the supporting evidence.
 3. **Maturity** - set a level from one to five for each sub domain. The workbook enforces the CORF rule: you cannot select Baseline (level 3) or higher until every applicable control in the sub domain is compliant.
 4. **Dashboard** - read the roll up: overall compliance and maturity, a compliance bar for every domain, and a maturity radar for each baseline.
-5. **Data** - export your assessment to JSON to back it up or hand it to a colleague, import it back, or print a clean report.
+5. **Gaps** - every control marked Non compliant becomes a tracked gap with a priority, owner, target date, and status. Export the remediation plan as CSV.
+6. **Data** - export your assessment to JSON to back it up or hand it to a colleague, import it back, or print a clean report.
 
 ## How the scoring works
 

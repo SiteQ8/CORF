@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0
+
+- New **Gaps and remediation** tab in the workbook. Every control marked Non compliant within the applicable scope becomes a tracked gap with a priority, owner, target date, status, and remediation action. Includes a summary (open gaps, high priority, remediation progress) and a one click CSV export of the remediation plan. The register is grouped by baseline, domain, and sub domain, and travels inside the JSON export with the rest of the assessment.
+- Reliability fix: replaced direct NodeList iteration so the workbook renders correctly on older browser engines as well as current ones.
+- Explainer updated to a six step walkthrough covering the remediation step.
+
+
 ## v0.1.0
 
 First release.

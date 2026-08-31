@@ -131,6 +131,17 @@ h1{font-size:24px;margin-bottom:6px} h2{font-size:18px;margin-bottom:14px}
 .btn-d{color:var(--bad);border-color:#e8c9c4}.btn-d:hover{background:var(--bad-soft)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .disclaimer{color:var(--faint);font-size:12px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.gap-group{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.gap{border:1px solid var(--line);border-left:4px solid var(--na);border-radius:11px;padding:14px 16px;margin-bottom:10px}
+.gap[data-prio="High"]{border-left-color:var(--bad)} .gap[data-prio="Medium"]{border-left-color:var(--warn)} .gap[data-prio="Low"]{border-left-color:var(--na)}
+.gap .cid{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
+.gap-text{font-size:13.5px;margin-top:4px}
+.gap-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.gap-fields label{font-size:11px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;flex-direction:column;gap:4px}
+.gap-fields select,.gap-fields input{border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:12.5px;color:var(--ink);background:var(--panel)}
+.gap-fields input[type=date]{min-width:150px}
+.gap-action{margin-top:10px}
+.gap-action input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:12.5px}
 @media print{ header,.tree,nav.tabs,.scorepill,.no-print{display:none!important} .wrap{max-width:100%} body{background:#fff} }
 </style></head>
 <body>
@@ -141,6 +152,7 @@ h1{font-size:24px;margin-bottom:6px} h2{font-size:18px;margin-bottom:14px}
     <button class="tab" data-t="soa">Applicability</button>
     <button class="tab" data-t="assess">Assess</button>
     <button class="tab" data-t="dashboard">Dashboard</button>
+    <button class="tab" data-t="gaps">Gaps</button>
     <button class="tab" data-t="data">Data</button>
   </nav>
   <div class="scorepill">
@@ -187,6 +199,21 @@ h1{font-size:24px;margin-bottom:6px} h2{font-size:18px;margin-bottom:14px}
     <div class="card" style="margin-top:18px"><h2>Maturity by domain</h2><div class="radars" id="db-radars"></div></div>
   </section>
 
+  <!-- GAPS -->
+  <section id="gaps" class="hidden">
+    <div class="eyebrow">Gaps and remediation</div>
+    <h1>Turn findings into a plan</h1>
+    <p class="sub">Every control you marked Non compliant, within your applicable scope, is a gap. Prioritise it, assign an owner and a target date, and track it to closed. This is the remediation step of the CORF lifecycle, and it exports with the rest of your assessment.</p>
+    <div class="grid g4" id="gap-stats"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Remediation register</h2>
+        <button class="btn" id="btn-gapcsv">Download plan (CSV)</button>
+      </div>
+      <div id="gap-body" style="margin-top:14px"></div>
+    </div>
+  </section>
+
   <!-- DATA -->
   <section id="data" class="hidden">
     <div class="eyebrow">Your data</div>
@@ -211,7 +238,7 @@ const STORE = "corf-workbook-v1";
 
 // ---------- state ----------
 let state = load();
-function blank(){ return { soa:{}, controls:{}, maturity:{}, meta:{entity:"", updated:null} }; }
+function blank(){ return { soa:{}, controls:{}, maturity:{}, remediation:{}, meta:{entity:"", updated:null} }; }
 function load(){
   try { const s = localStorage.getItem(STORE); if(s) return Object.assign(blank(), JSON.parse(s)); } catch(e){}
   return blank();
@@ -286,14 +313,15 @@ function refreshHeader(){
   document.getElementById("hdr-mat").textContent = m===null? "-" : m.toFixed(1)+" / 5";
 }
 const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
-function qsa(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function qsa(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
 
 qsa("#tabs .tab").forEach(btn=>btn.onclick=()=>{
   qsa("#tabs .tab").forEach(b=>b.classList.remove("on")); btn.classList.add("on");
-  ["overview","soa","assess","dashboard","data"].forEach(id=>document.getElementById(id).classList.toggle("hidden", id!==btn.dataset.t));
+  ["overview","soa","assess","dashboard","gaps","data"].forEach(id=>document.getElementById(id).classList.toggle("hidden", id!==btn.dataset.t));
   if(btn.dataset.t==="soa") renderSoa();
   if(btn.dataset.t==="assess") renderTree();
   if(btn.dataset.t==="dashboard") renderDashboard();
+  if(btn.dataset.t==="gaps") renderGaps();
   if(btn.dataset.t==="data") renderData();
   if(btn.dataset.t==="overview") renderOverview();
   refreshHeader();
@@ -359,7 +387,7 @@ function seg(key){
   const cur = state.soa[key]==="na" ? "na" : "app";
   const s = el("div","seg");
   s.innerHTML = `<button data-v="app" class="${cur==='app'?'on-app':''}">Applicable</button><button data-v="na" class="${cur==='na'?'on-na':''}">Not applicable</button>`;
-  s.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
+  qsa("button", s).forEach(btn=>btn.onclick=()=>{
     state.soa[key] = btn.dataset.v==="na" ? "na" : "app"; save(); renderSoa(); refreshHeader();
   });
   return s;
@@ -418,7 +446,7 @@ function renderAssessMain(){
     <div class="levels">${lvlHtml}</div>
     ${maxM<3 ? '<div class="gatemsg">Locked above Ad hoc (2) until this sub domain is fully compliant. Currently '+fmtPct(comp)+'.</div>':''}
     <div class="just" style="margin-top:12px"><textarea placeholder="Rationale and supporting commentary for the maturity level">${(state.maturity[subKey(b,s)]||{}).rationale||""}</textarea></div>`;
-  mb.querySelectorAll(".lvl").forEach(btn=>btn.onclick=()=>{
+  qsa(".lvl", mb).forEach(btn=>btn.onclick=()=>{
     if(btn.disabled) return;
     const sk=subKey(b,s); state.maturity[sk]=state.maturity[sk]||{};
     state.maturity[sk].level = (state.maturity[sk].level===+btn.dataset.l)? null : +btn.dataset.l;
@@ -444,7 +472,7 @@ function renderAssessMain(){
           <button data-v="na" class="${st==='na'?'on-na':''}">N/A</button>
         </div>
         <div class="evidence"><input placeholder="Evidence or note" value="${escapeAttr((state.controls[c.key]||{}).note||'')}"></div>`;
-      cv.querySelectorAll(".statusseg button").forEach(btn=>btn.onclick=()=>{
+      qsa(".statusseg button", cv).forEach(btn=>btn.onclick=()=>{
         state.controls[c.key]=state.controls[c.key]||{};
         state.controls[c.key].status = (state.controls[c.key].status===btn.dataset.v)? null : btn.dataset.v;
         save(); renderAssessMain(); renderTree(); refreshHeader();
@@ -507,6 +535,53 @@ function radarSVG(items){
 }
 
 // ---------- data ----------
+
+// ---------- gaps and remediation ----------
+const PRIOS=["High","Medium","Low"], RSTATUS=["Open","In progress","Done"];
+function gapList(){ let out=[]; eachControl((b,d,s,a,c)=>{ if(subApplicable(b,d,s)&&(state.controls[c.key]||{}).status==="noncompliant") out.push({b,d,s,a,c}); }); return out; }
+function rem(key){ return state.remediation[key]||{}; }
+function setRem(key,field,val){ state.remediation[key]=state.remediation[key]||{}; state.remediation[key][field]=val; save(); }
+function optionsHtml(list,cur){ var o=""; for(var i=0;i<list.length;i++){ o+="<option"+(list[i]===cur?" selected":"")+">"+list[i]+"</option>"; } return o; }
+function renderGaps(){
+  const gaps=gapList();
+  const stats=document.getElementById("gap-stats"); stats.innerHTML="";
+  let high=0,med=0,low=0,done=0;
+  gaps.forEach(g=>{ const r=rem(g.c.key); const p=r.priority||"Medium"; if(p==="High")high++; else if(p==="Low")low++; else med++; if((r.status||"Open")==="Done")done++; });
+  [[gaps.length,"open gaps"],[high,"high priority"],[med+low,"medium or low"],[gaps.length?Math.round(done/gaps.length*100)+"%":"\u2014","remediated"]]
+    .forEach(([n,l])=>{ const d=el("div","stat"); d.innerHTML=`<div class="n">${n}</div><div class="l">${l}</div>`; stats.appendChild(d); });
+  const body=document.getElementById("gap-body"); body.innerHTML="";
+  if(!gaps.length){ body.appendChild(el("div","note no-print","No non compliant controls in your applicable scope yet. Mark controls in the Assess tab and any gaps will appear here, ready to plan.")); return; }
+  let curKey="";
+  gaps.forEach(g=>{
+    const gk=g.b.code+"|"+g.d.domain+"|"+g.s.num;
+    if(gk!==curKey){ curKey=gk; const h=el("div","gap-group"); h.innerHTML=`<span class="tagcode">${g.b.code}</span> ${g.d.name} \u00b7 ${g.s.num} ${g.s.name}`; body.appendChild(h); }
+    const r=rem(g.c.key);
+    const row=el("div","gap");
+    row.setAttribute("data-prio", r.priority||"Medium");
+    row.innerHTML=`
+      <div class="gap-c"><span class="cid">${g.c.id}</span><div class="gap-text">${escapeHtml(g.c.text)}</div></div>
+      <div class="gap-fields">
+        <label>Priority<select data-f="priority">${optionsHtml(PRIOS, r.priority||"Medium")}</select></label>
+        <label>Status<select data-f="status">${optionsHtml(RSTATUS, r.status||"Open")}</select></label>
+        <label>Owner<input data-f="owner" value="${escapeAttr(r.owner||"")}" placeholder="Team or person"></label>
+        <label>Target<input data-f="target" type="date" value="${escapeAttr(r.target||"")}"></label>
+      </div>
+      <div class="gap-action"><input data-f="action" value="${escapeAttr(r.action||"")}" placeholder="Remediation action"></div>`;
+    qsa("[data-f]", row).forEach(inp=>{
+      const evn=inp.tagName==="SELECT"?"change":"input";
+      inp.addEventListener(evn, e=>{ setRem(g.c.key, inp.dataset.f, e.target.value); if(inp.dataset.f==="priority"||inp.dataset.f==="status") renderGaps(); });
+    });
+    body.appendChild(row);
+  });
+}
+function csvCell(v){ v=(v==null?"":String(v)); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+document.getElementById("btn-gapcsv").onclick=()=>{
+  const rows=[["Baseline","Domain","Sub domain","Control ID","Control","Priority","Status","Owner","Target","Action"]];
+  gapList().forEach(g=>{ const r=rem(g.c.key); rows.push([g.b.code,g.d.name,g.s.num+" "+g.s.name,g.c.id,g.c.text,r.priority||"Medium",r.status||"Open",r.owner||"",r.target||"",r.action||""]); });
+  const csv=rows.map(row=>row.map(csvCell).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="corf-remediation-plan.csv"; a.click();
+};
+
 function renderData(){
   const box=document.getElementById("data-summary");
   let assessed=0,total=0; eachControl((b,d,s,a,c)=>{ total++; if((state.controls[c.key]||{}).status)assessed++; });
