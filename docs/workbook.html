@@ -296,6 +296,7 @@ qsa("#tabs .tab").forEach(btn=>btn.onclick=()=>{
   if(btn.dataset.t==="dashboard") renderDashboard();
   if(btn.dataset.t==="data") renderData();
   if(btn.dataset.t==="overview") renderOverview();
+  refreshHeader();
 });
 
 // ---------- overview ----------
