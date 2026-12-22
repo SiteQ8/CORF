@@ -77,7 +77,7 @@ python3 build.py
 
 CORF Workbook is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the bank reissues its document, a script reads the controls out of it again. What changed between the two lists shows which paragraphs of the book to revise. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A script reads the controls out of the central bank’s own document. If the bank revises it, the difference between the two lists shows which paragraphs of the book to change. It adds:
 
 - The rule that ties maturity to compliance, with no Baseline level until every control is met (chapter 4, Laws, Regulations, and Standards)
 - A full exercise on one sub domain, from the statement of applicability to the plan for its gaps (chapter 17, Financial Services Security)
@@ -93,17 +93,17 @@ The [About page](https://siteq8.github.io/CORF/about/) shows where each of these
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-دفتر عمل تقيس به البنوك التزامها بإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، ففيه كل ضابط بنصه الإنجليزي، ومنه تحسب نسبة الالتزام ودرجة النضج.
+دفتر عمل تقيس به البنوك التزامها بإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، فيه كل ضابط بنصه الإنجليزي، وتحسب فيه نسبة الالتزام ودرجة النضج مما تسجله.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تصدر نسخة معدلة من الوثيقة يستخرج منها نص الضوابط من جديد، فيظهر ما تغير فيها وتراجع عليه فقرات الكتاب.
+يستخرج برنامج نص الضوابط من وثيقة البنك المركزي نفسها، فإذا عدلها البنك أظهرت المقارنة بين النسختين أي فقرات الكتاب تحتاج إلى تعديل.
 
 - تمرين كامل على مجال فرعي واحد، يبدأ ببيان قابلية التطبيق وينتهي بخطة لسد الفجوات (الفصل 3، إدارة المخاطر)
 - القاعدة التي تربط النضج بالالتزام، فلا يبلغ المجال الفرعي المستوى الأساسي قبل أن تكتمل ضوابطه (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ما يطلبه البنك المركزي في الاستمرارية والتعافي، ضابطا ضابطا (الفصل 16، استمرارية الأعمال والتعافي من الكوارث)
+- ضوابط البنك المركزي في الاستمرارية والتعافي بنصها (الفصل 16، استمرارية الأعمال والتعافي من الكوارث)
 
 في [صفحة عن الأداة](https://siteq8.github.io/CORF/about/ar/) موضع كل إضافة من فصول الكتاب.
 
