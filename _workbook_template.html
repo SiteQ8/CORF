@@ -2,236 +2,359 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CORF Workbook - Cyber and Operational Resilience Framework self assessment</title>
+<title>CORF Workbook: self assessment against the framework of the Central Bank of Kuwait</title>
+<meta name="description" content="The workbook itself: applicability, controls, maturity, results and gaps for the Cyber and Operational Resilience Framework of the Central Bank of Kuwait. What you write stays in this browser.">
+<meta name="author" content="Ali AlEnezi">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<link rel="stylesheet" href="about/guide.css">
 <style>
-:root{
-  --bg:#f4f6fa; --panel:#ffffff; --ink:#12203a; --muted:#5b6b86; --faint:#8a99b3;
-  --line:#e2e8f2; --line2:#cdd8ea; --accent:#0e7c86; --accent2:#0a5b63; --accent-soft:#0e7c8615;
-  --ok:#16855f; --ok-soft:#16855f15; --bad:#c0392b; --bad-soft:#c0392b12; --na:#7a8aa3; --na-soft:#7a8aa312;
-  --warn:#b7791f; --l1:#c0392b; --l2:#d98324; --l3:#0e7c86; --l4:#2563b6; --l5:#5b3fb0;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); }
+:root {
+  --paper: #f5f7f9;
+  --sheet: #ffffff;
+  --shade: #e8edf1;
+  --ink: #14202b;
+  --soft: #4c5c6b;
+  --line: #dbe2e8;
+  --edge: #93a3b1;
+  --navy: #143d59;
+  --navy-deep: #0f2f45;
+  --on-navy: #f6f9fb;
+  --pale: #d3e0ea;
+  --amber: #f3b562;
+  --on-amber: #1b2530;
+  --ok: #1c6b4e;
+  --half: #8f6114;
+  --bad: #a5372c;
+  --bad-pale: #faf0ee;
+  --out: #5d6d7b;
+  --hint: #fdf3e2;
+  --on-hint: #57401a;
+  --sans: 'Alexandria', system-ui, sans-serif;
+  --margin: clamp(14px, 3vw, 28px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px}
-button{font-family:inherit;cursor:pointer}
-.mono{font-family:var(--mono)}
-a{color:var(--accent)}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 .9375rem/1.6 var(--sans); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.hidden { display: none !important; }
+.wrap { width: min(1240px, 100% - 2 * var(--margin)); margin-inline: auto; }
 
-/* top bar */
-header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 3px #0f1f3a0a}
-.top{max-width:1220px;margin:0 auto;padding:0 22px;height:60px;display:flex;align-items:center;gap:20px}
-.brand{font-weight:800;font-size:17px;letter-spacing:.2px;white-space:nowrap}
-.brand span{color:var(--accent)}
-.brand small{display:block;font-weight:500;font-size:10.5px;color:var(--faint);letter-spacing:.3px;margin-top:-2px}
-nav.tabs{display:flex;gap:2px;margin-left:6px}
-.tab{border:none;background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;padding:9px 15px;border-radius:8px}
-.tab.on{background:var(--accent-soft);color:var(--accent)}
-.tab:hover:not(.on){color:var(--ink)}
-.scorepill{margin-left:auto;display:flex;gap:14px;align-items:center}
-.score{text-align:right}
-.score b{display:block;font-size:17px;line-height:1.1}
-.score small{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
-.wrap{max-width:1220px;margin:0 auto;padding:24px 22px 60px}
-.hidden{display:none!important}
+/* the bar at the top: the name, the tabs and the two scores */
+.top { position: sticky; top: 0; z-index: 20; background: var(--navy); color: var(--on-navy); }
+.top :focus-visible { outline-color: var(--amber); outline-offset: -3px; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--on-navy); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+.brand svg { display: block; width: 34px; height: 34px; }
+.tabs { display: flex; align-self: stretch; }
+.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-block: 3px solid transparent; background: none; color: var(--pale); font-size: .9375rem; }
+.tab:hover { color: var(--on-navy); }
+.tab[aria-current] { border-bottom-color: var(--amber); color: var(--on-navy); font-weight: 600; }
+.scores { display: flex; gap: 24px; margin-left: auto; }
+.scores p { display: grid; }
+.scores b { font-weight: 600; font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.scores span { color: var(--pale); font-size: .8125rem; line-height: 1.3; }
+.aside { display: flex; gap: 18px; }
+.aside :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; color: var(--pale); font-size: .9375rem; text-decoration: none; }
+.aside :is(a, button):hover { color: var(--on-navy); text-decoration: underline; }
 
-/* generic */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.grid{display:grid;gap:16px}
-.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
-h1{font-size:24px;margin-bottom:6px} h2{font-size:18px;margin-bottom:14px}
-.sub{color:var(--muted);margin-bottom:22px;max-width:820px}
-.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.stat .n{font-size:30px;font-weight:800;line-height:1} .stat .l{color:var(--muted);font-size:13px;margin-top:6px}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.bar > i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.note{background:#fff8ec;border:1px solid #f0dcae;color:#7a5a17;border-radius:10px;padding:12px 14px;font-size:13px}
-.pct{font-variant-numeric:tabular-nums}
+main.wrap { padding-block: 36px 64px; }
+h1 { font-weight: 600; font-size: clamp(1.375rem, 1.2rem + .8vw, 1.75rem); line-height: 1.3; }
+h2 { font-weight: 600; font-size: 1.1875rem; line-height: 1.4; }
+h3 { font-weight: 600; font-size: 1rem; line-height: 1.5; }
+.intro { max-width: 74ch; margin-top: 10px; color: var(--soft); text-wrap: pretty; }
+.sheet { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.gap-top { margin-top: 24px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.row.ends { justify-content: space-between; }
+.note { padding: 14px 18px; border-radius: 6px; background: var(--hint); color: var(--on-hint); }
+.quiet { color: var(--soft); }
+.notice { max-width: 86ch; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
 
-/* applicability */
-.soa-baseline{margin-bottom:22px}
-.soa-baseline > h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.tagcode{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
-.soa-row{display:flex;align-items:flex-start;gap:14px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel)}
-.soa-row.dom{background:#f8fafd;font-weight:700}
-.soa-row .name{flex:1}
-.soa-row .name small{display:block;font-weight:400;color:var(--faint);font-size:12px}
-.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
-.seg button{border:none;background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:600;padding:6px 12px}
-.seg button.on-app{background:var(--ok);color:#fff} .seg button.on-na{background:var(--na);color:#fff}
-.just{margin-top:8px;width:100%}
-.just textarea{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;resize:vertical;min-height:38px}
-
-/* assess layout */
-.assess{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
-@media(max-width:920px){.assess{grid-template-columns:1fr}}
-.tree{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:78vh;overflow:auto;position:sticky;top:78px}
-.tree .bl{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;padding:10px 8px 4px}
-.tree .dom{font-weight:700;font-size:13px;padding:7px 8px;color:var(--ink);cursor:pointer;border-radius:7px}
-.tree .dom:hover{background:#f2f6fb}
-.tree .subs{margin:0 0 6px 8px;border-left:2px solid var(--line);padding-left:6px}
-.tree .sub{font-size:12.5px;color:var(--muted);padding:6px 8px;cursor:pointer;border-radius:7px;display:flex;align-items:center;gap:8px}
-.tree .sub:hover{background:#f2f6fb} .tree .sub.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.tree .sub.na{opacity:.45}
-.dotm{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line2)}
-.mini{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
-
-.panel-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-.panel-head .crumbs{font-size:12px;color:var(--faint);font-family:var(--mono)}
-.panel-head h2{margin:2px 0 0}
-.obj{color:var(--muted);font-size:13.5px;margin:10px 0 18px;padding:12px 14px;background:#f8fafd;border:1px solid var(--line);border-radius:10px}
-.matbox{border:1px solid var(--line2);border-radius:12px;padding:16px;margin-bottom:20px;background:linear-gradient(180deg,#fbfdff,#f7fafd)}
-.matbox h4{font-size:13px;margin-bottom:4px}
-.matbox .hint{font-size:12px;color:var(--muted);margin-bottom:12px}
-.levels{display:flex;gap:8px;flex-wrap:wrap}
-.lvl{border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--panel);min-width:74px;text-align:center}
-.lvl:hover:not(:disabled){border-color:var(--accent)}
-.lvl:disabled{opacity:.4;cursor:not-allowed}
-.lvl.on{color:#fff;border-color:transparent}
-.lvl.on[data-l="1"]{background:var(--l1)} .lvl.on[data-l="2"]{background:var(--l2)} .lvl.on[data-l="3"]{background:var(--l3)}
-.lvl.on[data-l="4"]{background:var(--l4)} .lvl.on[data-l="5"]{background:var(--l5)}
-.lvl b{display:block;font-size:15px} .lvl span{font-weight:500;font-size:10.5px}
-.gatemsg{font-size:12px;color:var(--warn);margin-top:10px}
-.ratio{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-
-.ctrl{border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:10px}
-.ctrl .cid{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
-.ctrl .ctext{margin:6px 0 12px;font-size:14px}
-.statusseg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
-.statusseg button{border:none;background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:600;padding:6px 14px}
-.statusseg button.on-c{background:var(--ok);color:#fff}
-.statusseg button.on-n{background:var(--bad);color:#fff}
-.statusseg button.on-na{background:var(--na);color:#fff}
-.evidence{margin-top:8px}
-.evidence input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:12.5px}
-.controls-progress{font-size:12.5px;color:var(--muted);margin:2px 0 16px;font-family:var(--mono)}
-
-/* dashboard */
-.dbar-row{display:flex;align-items:center;gap:14px;margin-bottom:11px}
-.dbar-row .dn{width:230px;font-size:13px;font-weight:600;flex:none}
-.dbar-row .dn small{display:block;font-weight:400;color:var(--faint);font-size:11px}
-.dbar-track{flex:1;height:22px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}
-.dbar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
-.dbar-row .dv{width:96px;text-align:right;font-family:var(--mono);font-size:12.5px;flex:none}
-.mlvl-chip{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;padding:2px 8px;border-radius:6px}
-.radars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.radars{grid-template-columns:1fr}}
-.radar-card{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.radar-card h4{font-size:13px;margin-bottom:2px}
-.radar-card .rc-code{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+/* figures in one ruled row */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.figures > div { padding: 18px 22px; border-left: 1px solid var(--line); }
+.figures > div:first-child { border-left: 0; }
+.figures b { display: block; font-weight: 600; font-size: 1.75rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.figures span { color: var(--soft); font-size: .875rem; }
+.bases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-block: 1px solid var(--edge); }
+.bases > div { padding: 20px 28px 22px 0; }
+.bases > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.bases p { color: var(--soft); font-size: .875rem; }
+.bar { display: block; height: 6px; margin-block: 14px 6px; border-radius: 3px; background: var(--shade); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--navy); }
 
 /* buttons */
-.btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-p:hover{background:var(--accent2);color:#fff}
-.btn-d{color:var(--bad);border-color:#e8c9c4}.btn-d:hover{background:var(--bad-soft)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.disclaimer{color:var(--faint);font-size:12px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
-.gap-group{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
-.gap{border:1px solid var(--line);border-left:4px solid var(--na);border-radius:11px;padding:14px 16px;margin-bottom:10px}
-.gap[data-prio="High"]{border-left-color:var(--bad)} .gap[data-prio="Medium"]{border-left-color:var(--warn)} .gap[data-prio="Low"]{border-left-color:var(--na)}
-.gap .cid{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
-.gap-text{font-size:13.5px;margin-top:4px}
-.gap-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.gap-fields label{font-size:11px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;flex-direction:column;gap:4px}
-.gap-fields select,.gap-fields input{border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:12.5px;color:var(--ink);background:var(--panel)}
-.gap-fields input[type=date]{min-width:150px}
-.gap-action{margin-top:10px}
-.gap-action input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:12.5px}
-@media print{ header,.tree,nav.tabs,.scorepill,.no-print{display:none!important} .wrap{max-width:100%} body{background:#fff} }
-</style></head>
-<body>
-<header><div class="top">
-  <div class="brand">CORF <span>Workbook</span><small>Cyber and Operational Resilience Framework</small></div>
-  <nav class="tabs" id="tabs">
-    <button class="tab on" data-t="overview">Overview</button>
-    <button class="tab" data-t="soa">Applicability</button>
-    <button class="tab" data-t="assess">Assess</button>
-    <button class="tab" data-t="dashboard">Dashboard</button>
-    <button class="tab" data-t="gaps">Gaps</button>
-    <button class="tab" data-t="data">Data</button>
-  </nav>
-  <div class="scorepill">
-    <div class="score"><b class="pct" id="hdr-comp">-</b><small>compliance</small></div>
-    <div class="score"><b id="hdr-mat">-</b><small>maturity</small></div>
-  </div>
-</div></header>
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); font-weight: 600; }
+.btn:hover { border-color: var(--navy); color: var(--navy); }
+.btn.main { border-color: var(--navy); background: var(--navy); color: var(--on-navy); }
+.btn.main:hover { background: var(--navy-deep); }
+.btn.wipe { color: var(--bad); }
+.btn.wipe:hover { border-color: var(--bad); color: var(--bad); }
+.btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.btn:focus-within { outline: 3px solid var(--navy); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); overflow: clip; }
+.seg button { min-height: 38px; padding: 6px 14px; border: 0; border-left: 1px solid var(--edge); background: none; color: var(--soft); font-size: .875rem; }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { color: var(--ink); background: var(--paper); }
+.seg button:focus-visible { outline-offset: -4px; }
+.seg [aria-pressed='true'], .seg [aria-pressed='true']:hover { background: var(--c); color: var(--on-navy); font-weight: 600; }
+.seg [aria-pressed='true']:focus-visible { outline-color: var(--amber); }
+.seg [data-v='app'], .seg [data-v='compliant'] { --c: var(--ok); }
+.seg [data-v='noncompliant'] { --c: var(--bad); }
+.seg [data-v='na'] { --c: var(--out); }
+input[type='text'], input[type='date'], input:not([type]), select, textarea { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); }
+textarea { display: block; min-height: 64px; resize: vertical; }
+::placeholder { color: var(--out); opacity: 1; }
 
-<div class="wrap">
-  <!-- OVERVIEW -->
+/* applicability */
+.soa { margin-top: 36px; }
+.soa > h2 { padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
+.soa-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 10px 0 10px 24px; border-bottom: 1px solid var(--line); }
+.soa-row.dom { margin-top: 8px; padding-left: 0; font-weight: 600; }
+.soa-row .name { flex: 1 1 320px; }
+.soa-row small { display: block; color: var(--soft); font-size: .8125rem; }
+.just { flex-basis: 100%; }
+
+/* assess */
+.assess { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+.tree { position: sticky; top: 92px; max-height: calc(100vh - 116px); padding: 18px 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); overflow: auto; scrollbar-width: thin; }
+.tree h2 { padding: 6px 10px; font-size: .9375rem; }
+.tree .subs + h2 { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tree button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; font-size: .875rem; line-height: 1.45; }
+.tree button:hover { background: var(--paper); }
+.tree .dom { font-weight: 600; }
+.tree .sub { color: var(--soft); }
+.tree .bar { grid-column: 1 / -1; height: 4px; margin-block: 4px 0; border-radius: 2px; }
+.tree .sub[aria-current] { background: var(--shade); color: var(--ink); font-weight: 600; }
+.tree .sub[aria-current] .bar { background: var(--sheet); }
+.tree .sub.na { opacity: .6; }
+.tree .count { font-size: .8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.where { color: var(--soft); font-size: .875rem; }
+.work .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px 32px; }
+.work .head .state { color: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.maturity { margin-block: 20px 28px; padding: 20px; border-radius: 6px; background: var(--paper); }
+.maturity > p { margin-top: 4px; color: var(--soft); font-size: .875rem; }
+.levels { display: grid; grid-template-columns: repeat(5, minmax(0, 130px)); width: fit-content; max-width: 100%; margin-block: 14px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); overflow: clip; }
+.levels button { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 56px; padding: 4px 10px; border: 0; border-left: 1px solid var(--edge); background: none; font-size: .8125rem; line-height: 1.35; }
+.levels button:first-child { border-left: 0; }
+.levels b { font-weight: 600; font-size: 1.0625rem; }
+.levels button:hover:enabled { background: var(--paper); }
+.levels button:disabled { background: var(--shade); color: var(--soft); cursor: not-allowed; }
+.levels button:focus-visible { outline-offset: -4px; }
+.levels [aria-pressed='true'], .levels [aria-pressed='true']:hover:enabled { background: var(--navy); color: var(--on-navy); }
+.levels [aria-pressed='true']:focus-visible { outline-color: var(--amber); }
+.area { margin-top: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--edge); }
+.ctrl { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 0 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.ctrl > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctrl p { max-width: 78ch; }
+.ctrl .answer { display: grid; grid-template-columns: auto minmax(200px, 1fr); gap: 10px 16px; align-items: start; margin-top: 12px; }
+
+/* dashboard */
+.domains { display: grid; margin-top: 12px; }
+.domains > div { display: grid; grid-template-columns: minmax(0, 20em) minmax(0, 1fr) 4em 10em; gap: 4px 20px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line); }
+.domains .bar { height: 10px; margin: 0; border-radius: 5px; }
+.domains small { display: block; color: var(--soft); font-size: .8125rem; }
+.domains .v { text-align: right; font-variant-numeric: tabular-nums; }
+.domains .m { color: var(--soft); font-size: .875rem; }
+.radars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 16px; }
+.radars svg { display: block; width: 100%; max-width: 280px; margin: 8px auto 12px; }
+.radars ol { list-style: none; font-size: .875rem; }
+.radars li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) auto; gap: 8px; padding-block: 5px; border-top: 1px solid var(--line); }
+.radars li span { color: var(--soft); }
+
+/* gaps */
+.gap-group { margin-top: 28px; }
+.gap { padding: 18px; border: 1px solid var(--line); border-top: 0; }
+.gap-group + .gap { margin-top: 12px; border-top: 1px solid var(--line); }
+.gap[data-prio='High'] { background: var(--bad-pale); }
+.gap > b { font-weight: 600; }
+.gap-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; }
+.gap-fields label { display: grid; gap: 4px; color: var(--soft); font-size: .8125rem; }
+.gap-fields :is(input, select) { font-size: .9375rem; color: var(--ink); }
+.gap-fields .wide { grid-column: 1 / -1; }
+
+@media (max-width: 1080px) {
+  .top .wrap { gap: 0 20px; padding-block: 6px 0; }
+  .tabs { order: 5; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; }
+  .aside { margin-left: auto; }
+  .scores { margin-left: 0; order: 3; }
+  .domains > div { grid-template-columns: minmax(0, 1fr) 4em; }
+  .domains .bar { grid-column: 1 / -1; grid-row: 2; }
+  .domains .m { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .assess, .radars { grid-template-columns: minmax(0, 1fr); }
+  .tree { position: static; max-height: 46vh; }
+  .bases { grid-template-columns: minmax(0, 1fr); }
+  .bases > div, .bases > div + div { padding: 18px 0; border-left: 0; }
+  .bases > div + div { border-top: 1px solid var(--line); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures > div:nth-child(odd) { border-left: 0; }
+  .figures > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .gap-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .brand span { display: none; }
+  .scores { gap: 16px; }
+  .sheet { padding: 18px 16px; }
+  .figures > div { padding: 14px 16px; }
+  .figures b { font-size: 1.375rem; }
+  .levels { width: 100%; }
+  .levels button { padding-inline: 2px; font-size: .6875rem; }
+  .maturity { padding: 16px 14px; }
+  .ctrl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ctrl .answer { grid-template-columns: minmax(0, 1fr); }
+  .seg { width: 100%; }
+  .seg button { flex: 1 1 auto; padding-inline: 8px; font-size: .8125rem; }
+  .soa-row { padding-left: 12px; }
+}
+@media print {
+  @page { margin: 14mm; }
+  .top, .no-print, .intro, #soa, #assess, #data, #dashboard .figures, #gaps .figures { display: none !important; }
+  #overview, #dashboard, #gaps { display: block !important; }
+  #dashboard, #gaps { margin-top: 28px; }
+  main.wrap { width: 100%; padding: 0; }
+  body, .sheet, .figures { background: #fff; font-size: 10pt; }
+  .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .figures > div, .figures > div:nth-child(n) { padding: 10px 14px; border-top: 0; border-left: 1px solid var(--line); }
+  .figures > div:first-child { border-left: 0; }
+  .bases, .radars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bases > div, .bases > div + div { padding: 12px 14px 12px 0; border-top: 0; }
+  .sheet { margin-top: 20px; padding: 0; border: 0; }
+  .domains > div { grid-template-columns: 18em minmax(0, 1fr) 3.4em 8em; padding-block: 5px; }
+  .domains :is(.bar, .m) { grid-column: auto; grid-row: auto; }
+  .figures, .bases > div, .domains > div, .radars > div, .gap { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .gap-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gap-fields :is(input, select) { min-height: 0; padding: 0; border: 0; appearance: none; }
+  .bar, .bar > i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="CORF Workbook, front page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#143d59"/><g stroke-linecap="round" stroke-linejoin="round"><path d="M14 25L32 14L50 25Z" fill="#f3b562"/><path d="M32 34V50M15 33c6-2 12-1 17 2c5-3 11-4 17-2V48c-6-2-12-1-17 2c-5-3-11-4-17-2Z" fill="none" stroke="#ffffff" stroke-width="3.8"/></g></svg><span>CORF Workbook</span></a>
+    <nav class="tabs" id="tabs" aria-label="Workbook">
+      <button type="button" class="tab" data-t="overview" aria-current="page">Overview</button>
+      <button type="button" class="tab" data-t="soa">Applicability</button>
+      <button type="button" class="tab" data-t="assess">Assess</button>
+      <button type="button" class="tab" data-t="dashboard">Dashboard</button>
+      <button type="button" class="tab" data-t="gaps">Gaps</button>
+      <button type="button" class="tab" data-t="data">Data</button>
+    </nav>
+    <div class="aside">
+      <a href="about/">About</a>
+      <button type="button" data-tour>Tour</button>
+    </div>
+    <div class="scores">
+      <p><b id="hdr-comp">-</b><span>Compliance</span></p>
+      <p><b id="hdr-mat">-</b><span>Maturity</span></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
   <section id="overview">
-    <div class="eyebrow">Central Bank of Kuwait · version 1.0</div>
-    <h1>Assess your posture against the CORF</h1>
-    <p class="sub">Work through the framework's control baselines, declare what applies to your entity, record each control as compliant, non compliant, or not applicable, and set a maturity level for each sub domain. The workbook does the framework's arithmetic: compliance percentages and maturity levels roll up from sub domain to domain to an overall score, with the rule that a sub domain cannot reach Baseline maturity until it is fully compliant. Everything stays in your browser.</p>
-    <div class="grid g4" id="ov-stats"></div>
-    <div class="grid g3" style="margin-top:16px" id="ov-baselines"></div>
-    <div class="note no-print" style="margin-top:18px" id="ov-progress"></div>
-    <p class="disclaimer">This workbook encodes the assessment methodology described in the CBK CORF (dual layered compliance and maturity, with sub domain to domain to overall roll up). It is a working aid, not the official CBK toolkit and not a substitute for a CBK approved assessor. The control catalog is extracted from the published CORF v1.0 and should be validated against the source document before formal use.</p>
+    <h1>Where you stand against the CORF</h1>
+    <p class="intro">Say what applies to your entity, mark each control, and rate the maturity of each sub domain. The workbook adds the scores up from sub domain to domain to one overall figure, and holds a sub domain below Baseline until all its applicable controls are compliant. Everything stays in this browser.</p>
+    <div class="figures" id="ov-stats"></div>
+    <div class="bases" id="ov-baselines"></div>
+    <p class="note no-print gap-top" id="ov-progress"></p>
+    <p class="notice">This is a working aid that follows the assessment method of the framework. It is not the central bank’s own toolkit and does not replace an assessor the bank has approved. The control text was read by a script from version 1.0 of the document, so check it against the source before formal use.</p>
   </section>
 
-  <!-- SOA -->
   <section id="soa" class="hidden">
-    <div class="eyebrow">Statement of Applicability</div>
     <h1>What applies to your entity</h1>
-    <p class="sub">Declare each domain and sub domain as Applicable or Not Applicable, with a justification where it does not apply. Anything marked Not Applicable is excluded from the scores. The CORF requires the SoA at the domain and sub domain level, not per individual control.</p>
+    <p class="intro">Mark each domain and sub domain as applicable or not, and write the reason where it is not. What does not apply is left out of the scores. The framework asks for this Statement of Applicability by domain and sub domain, not by control.</p>
     <div id="soa-body"></div>
   </section>
 
-  <!-- ASSESS -->
   <section id="assess" class="hidden">
     <div class="assess">
-      <aside class="tree" id="tree"></aside>
-      <main class="card" id="assess-main"><p class="sub">Pick a sub domain on the left to begin.</p></main>
+      <aside class="tree" id="tree" aria-label="Sub domains"></aside>
+      <div class="sheet work" id="assess-main"></div>
     </div>
   </section>
 
-  <!-- DASHBOARD -->
   <section id="dashboard" class="hidden">
-    <div class="eyebrow">Results</div>
-    <h1>Compliance and maturity, rolled up</h1>
-    <p class="sub">Scores across the applicable scope. Compliance is the share of applicable controls marked compliant; maturity is your assessed level, averaged up. Not applicable items are excluded.</p>
-    <div class="grid g4" id="db-stats"></div>
-    <div class="card" style="margin-top:18px"><h2>Compliance by domain</h2><div id="db-bars"></div></div>
-    <div class="card" style="margin-top:18px"><h2>Maturity by domain</h2><div class="radars" id="db-radars"></div></div>
+    <h1>Compliance and maturity</h1>
+    <p class="intro">Compliance is the share of applicable controls marked compliant. Maturity is the level you set for each sub domain, averaged up. What does not apply is left out.</p>
+    <div class="figures" id="db-stats"></div>
+    <div class="sheet gap-top"><h2>Domain by domain</h2><div class="domains" id="db-bars"></div></div>
+    <div class="sheet gap-top"><h2>Maturity in each baseline</h2><div class="radars" id="db-radars"></div></div>
   </section>
 
-  <!-- GAPS -->
   <section id="gaps" class="hidden">
-    <div class="eyebrow">Gaps and remediation</div>
-    <h1>Turn findings into a plan</h1>
-    <p class="sub">Every control you marked Non compliant, within your applicable scope, is a gap. Prioritise it, assign an owner and a target date, and track it to closed. This is the remediation step of the CORF lifecycle, and it exports with the rest of your assessment.</p>
-    <div class="grid g4" id="gap-stats"></div>
-    <div class="card" style="margin-top:16px">
-      <div class="row" style="justify-content:space-between">
-        <h2 style="margin:0">Remediation register</h2>
-        <button class="btn" id="btn-gapcsv">Download plan (CSV)</button>
+    <h1>The plan for the gaps</h1>
+    <p class="intro">Every control you marked non compliant, among those that apply, is a gap. Give it a priority, an owner and a date, and follow it until it is closed. The plan is saved with the rest of your assessment.</p>
+    <div class="figures" id="gap-stats"></div>
+    <div class="sheet gap-top">
+      <div class="row ends">
+        <h2>Gaps to close</h2>
+        <button type="button" class="btn no-print" id="btn-gapcsv">Download the plan as CSV</button>
       </div>
-      <div id="gap-body" style="margin-top:14px"></div>
+      <div id="gap-body"></div>
     </div>
   </section>
 
-  <!-- DATA -->
   <section id="data" class="hidden">
-    <div class="eyebrow">Your data</div>
-    <h1>Save, load, and report</h1>
-    <p class="sub">Your assessment lives in this browser. Export it to a file to back it up, move it to another machine, or hand it to a colleague. Nothing is ever sent anywhere.</p>
-    <div class="card">
+    <h1>Save, load and print</h1>
+    <p class="intro">Your assessment lives in this browser. Export it to a file to keep a copy, move it to another machine or hand it to a colleague. Nothing is sent anywhere.</p>
+    <div class="sheet gap-top">
       <div class="row">
-        <button class="btn btn-p" id="btn-export">Export assessment (JSON)</button>
-        <label class="btn" style="display:inline-block">Import assessment<input type="file" id="imp" accept="application/json" style="display:none"></label>
-        <button class="btn" id="btn-print">Print or save as PDF</button>
-        <button class="btn btn-d" id="btn-reset">Reset everything</button>
+        <button type="button" class="btn main" id="btn-export">Export the assessment</button>
+        <label class="btn">Import an assessment<input type="file" id="imp" accept="application/json"></label>
+        <button type="button" class="btn" id="btn-print">Print or save as PDF</button>
+        <button type="button" class="btn wipe" id="btn-reset">Clear everything</button>
       </div>
-      <p class="sub" style="margin-top:16px;margin-bottom:0">The export is a plain JSON file with your applicability choices, every control status and note, and your maturity levels and rationales. Import replaces the current work.</p>
+      <p class="intro">The export is one JSON file with what applies, the state and note of each control, the maturity levels with their reasons and the plan for the gaps. An import replaces the work you have here.</p>
     </div>
-    <div class="card" style="margin-top:16px" id="data-summary"></div>
+    <div class="sheet gap-top" id="data-summary"></div>
   </section>
-</div>
+</main>
 
+<!-- notice and tour -->
+<script>function alone(){ document.querySelector(".aside").remove(); document.querySelector(".brand").removeAttribute("href"); }</script>
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الدفتر عمل مستقل لعلي العنزي، ولا يمثل بنك الكويت المركزي ولا يحل محل أداته الرسمية أو المقيم المعتمد منه، وما تكتبه يبقى في متصفحك، والمرجع في الالتزام هو نص الإطار الصادر عن البنك.</span><span data-l="en" lang="en" dir="ltr">This workbook is independent work by Ali AlEnezi. It does not represent the Central Bank of Kuwait and does not replace the bank’s own toolkit or an assessor it has approved. What you write stays in your browser. For compliance, rely on the text the bank issued.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#ov-baselines" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المجموعات الثلاث</span><span data-l="en" lang="en" dir="ltr">The three baselines</span></h2><p><span data-l="ar" lang="ar" dir="rtl">عدد الضوابط في كل مجموعة، ونسبة ما اكتمل منها.</span><span data-l="en" lang="en" dir="ltr">The controls in each baseline, and how much of it is compliant so far.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;soa&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابدأ بما ينطبق</span><span data-l="en" lang="en" dir="ltr">Begin with what applies</span></h2><p><span data-l="ar" lang="ar" dir="rtl">حدد المجالات التي لا تنطبق على جهتك واكتب السبب، فتخرج من الحساب كله.</span><span data-l="en" lang="en" dir="ltr">Mark the domains that do not concern your entity and write why. They drop out of every score.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;assess&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثم الضوابط</span><span data-l="en" lang="en" dir="ltr">Then the controls</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر مجالا فرعيا، وحدد حالة كل ضابط ودليله، ثم درجة النضج.</span><span data-l="en" lang="en" dir="ltr">Choose a sub domain, mark each control with its evidence, then rate the maturity.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;dashboard&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النتيجة</span><span data-l="en" lang="en" dir="ltr">The result</span></h2><p><span data-l="ar" lang="ar" dir="rtl">الالتزام والنضج في كل مجال وفي كل مجموعة.</span><span data-l="en" lang="en" dir="ltr">Compliance and maturity by domain and by baseline.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;gaps&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة الفجوات</span><span data-l="en" lang="en" dir="ltr">The plan for the gaps</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل ضابط غير مستوف يظهر هنا، فحدد له أولوية ومسؤولا وتاريخا.</span><span data-l="en" lang="en" dir="ltr">Every control marked non compliant lands here. Give it a priority, an owner and a date.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;data&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">احفظ نسخة</span><span data-l="en" lang="en" dir="ltr">Keep a copy</span></h2><p><span data-l="ar" lang="ar" dir="rtl">صدر التقييم إلى ملف أو اطبعه، فهو محفوظ في هذا المتصفح وحده.</span><span data-l="en" lang="en" dir="ltr">Export the assessment or print it. It is saved in this browser and nowhere else.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="corf-notice" defer onerror="alone()"></script>
+<!-- /notice and tour -->
 <script>
 const CATALOG = __CATALOG__;
 const STORE = "corf-workbook-v1";
@@ -253,142 +376,132 @@ function baselines(){ return CATALOG.baselines; }
 function domKey(b,d){ return b.code+"#D"+d.section; }
 function subKey(b,s){ return b.code+"#"+s.num; }
 function eachSub(fn){ baselines().forEach(b=>b.domains.forEach(d=>d.subdomains.forEach(s=>fn(b,d,s)))); }
-function eachControl(fn){ baselines().forEach(b=>b.domains.forEach(d=>d.subdomains.forEach(s=>s.areas.forEach(a=>a.controls.forEach(c=>fn(b,d,s,a,c)))))); }
+function eachControl(fn){ eachSub((b,d,s)=>s.areas.forEach(a=>a.controls.forEach(c=>fn(b,d,s,a,c)))); }
 function subControls(s){ let out=[]; s.areas.forEach(a=>a.controls.forEach(c=>out.push(c))); return out; }
+function plain(name){ return name.replace(/ Baselines$/,"").replace("Third-Party","Third Party"); }
 
 function domApplicable(b,d){ return state.soa[domKey(b,d)] !== "na"; }
 function subApplicable(b,d,s){ return domApplicable(b,d) && state.soa[subKey(b,s)] !== "na"; }
+function statusOf(c){ return (state.controls[c.key]||{}).status; }
 
-// compliance for a sub domain: compliant / (applicable controls that are not NA). null if none.
+// compliant controls over the applicable ones. A control with no mark yet counts as not compliant. null when none applies.
 function subCompliance(b,d,s){
   if(!subApplicable(b,d,s)) return null;
   let denom=0, comp=0;
   subControls(s).forEach(c=>{
-    const st = (state.controls[c.key]||{}).status;
+    const st = statusOf(c);
     if(st==="na") return;
     denom++; if(st==="compliant") comp++;
   });
-  if(denom===0) return null;
-  return comp/denom;
+  return denom===0 ? null : comp/denom;
 }
 function subAssessedCount(s){
   let done=0, total=0;
-  subControls(s).forEach(c=>{ total++; if((state.controls[c.key]||{}).status) done++; });
+  subControls(s).forEach(c=>{ total++; if(statusOf(c)) done++; });
   return {done,total};
 }
+// Baseline (3) and above need every applicable control to be compliant
+function maxMaturity(b,d,s){ return subCompliance(b,d,s)===1 ? 5 : 2; }
 function subMaturity(b,d,s){
   if(!subApplicable(b,d,s)) return null;
   const m = state.maturity[subKey(b,s)];
-  return m && m.level ? m.level : null;
+  return m && m.level ? Math.min(m.level, maxMaturity(b,d,s)) : null;
 }
-function maxMaturity(b,d,s){
-  const comp = subCompliance(b,d,s);
-  return (comp!==null && comp>=1) ? 5 : 2;   // Baseline (L3)+ needs full compliance
+function average(vals){ return vals.length? vals.reduce((a,x)=>a+x,0)/vals.length : null; }
+function domainCompliance(b,d){ return average(d.subdomains.map(s=>subCompliance(b,d,s)).filter(v=>v!==null)); }
+function domainMaturity(b,d){ return average(d.subdomains.map(s=>subMaturity(b,d,s)).filter(v=>v!==null)); }
+function overDomains(list, fn){
+  const vals=[];
+  list.forEach(b=>b.domains.forEach(d=>{ if(!domApplicable(b,d)) return; const v=fn(b,d); if(v!==null) vals.push(v); }));
+  return average(vals);
 }
-function domainCompliance(b,d){
-  let vals=[]; d.subdomains.forEach(s=>{ const v=subCompliance(b,d,s); if(v!==null) vals.push(v); });
-  return vals.length? vals.reduce((a,x)=>a+x,0)/vals.length : null;
-}
-function domainMaturity(b,d){
-  let vals=[]; d.subdomains.forEach(s=>{ const v=subMaturity(b,d,s); if(v!==null) vals.push(v); });
-  return vals.length? vals.reduce((a,x)=>a+x,0)/vals.length : null;
-}
-function overall(kind){
-  let vals=[];
-  baselines().forEach(b=>b.domains.forEach(d=>{
-    if(!domApplicable(b,d)) return;
-    const v = kind==="c" ? domainCompliance(b,d) : domainMaturity(b,d);
-    if(v!==null) vals.push(v);
-  }));
-  return vals.length? vals.reduce((a,x)=>a+x,0)/vals.length : null;
-}
+function overall(kind){ return overDomains(baselines(), kind==="c" ? domainCompliance : domainMaturity); }
 const MLABEL = {1:"Initial",2:"Ad hoc",3:"Baseline",4:"Advanced",5:"Innovative"};
 function fmtPct(v){ return v===null? "-" : Math.round(v*100)+"%"; }
-function fmtMat(v){ return v===null? "-" : v.toFixed(1); }
+function fmtMat(v){ return v===null? "Not rated" : "Maturity "+v.toFixed(1); }
 
 // ---------- header + tabs ----------
-function refreshHeader(){
-  document.getElementById("hdr-comp").textContent = fmtPct(overall("c"));
-  const m = overall("m");
-  document.getElementById("hdr-mat").textContent = m===null? "-" : m.toFixed(1)+" / 5";
-}
+const $ = id => document.getElementById(id);
 const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
 function qsa(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
-
+function refreshHeader(){
+  $("hdr-comp").textContent = fmtPct(overall("c"));
+  const m = overall("m");
+  $("hdr-mat").textContent = m===null? "-" : m.toFixed(1)+" / 5";
+}
+function figures(id, list){
+  $(id).innerHTML = list.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+}
+const RENDER = {overview:renderOverview, soa:renderSoa, assess:()=>{renderTree();renderAssessMain();}, dashboard:renderDashboard, gaps:renderGaps, data:renderData};
 qsa("#tabs .tab").forEach(btn=>btn.onclick=()=>{
-  qsa("#tabs .tab").forEach(b=>b.classList.remove("on")); btn.classList.add("on");
-  ["overview","soa","assess","dashboard","gaps","data"].forEach(id=>document.getElementById(id).classList.toggle("hidden", id!==btn.dataset.t));
-  if(btn.dataset.t==="soa") renderSoa();
-  if(btn.dataset.t==="assess") renderTree();
-  if(btn.dataset.t==="dashboard") renderDashboard();
-  if(btn.dataset.t==="gaps") renderGaps();
-  if(btn.dataset.t==="data") renderData();
-  if(btn.dataset.t==="overview") renderOverview();
+  qsa("#tabs .tab").forEach(b=>b.removeAttribute("aria-current"));
+  btn.setAttribute("aria-current","page");
+  Object.keys(RENDER).forEach(id=>$(id).classList.toggle("hidden", id!==btn.dataset.t));
+  RENDER[btn.dataset.t]();
   refreshHeader();
+  scrollTo(0,0);
 });
 
 // ---------- overview ----------
 function renderOverview(){
-  const stats = document.getElementById("ov-stats"); stats.innerHTML="";
-  let totalC=0, assessed=0, applicableC=0;
-  eachControl((b,d,s,a,c)=>{ totalC++; const st=(state.controls[c.key]||{}).status; if(st)assessed++; if(subApplicable(b,d,s)&&st!=="na")applicableC++; });
-  const cards = [
-    ["3", "control baselines"],
-    [CATALOG.counts.controls_extracted, "controls in the catalog"],
-    [assessed, "controls assessed so far"],
+  let total=0, assessed=0;
+  eachControl((b,d,s,a,c)=>{ total++; if(statusOf(c)) assessed++; });
+  const m = overall("m");
+  figures("ov-stats", [
+    [CATALOG.counts.controls_extracted, "controls in three baselines"],
+    [assessed, "controls marked so far"],
     [fmtPct(overall("c")), "overall compliance"],
-  ];
-  cards.forEach(([n,l])=>{ const s=el("div","stat"); s.innerHTML=`<div class="n pct">${n}</div><div class="l">${l}</div>`; stats.appendChild(s); });
-
-  const bl = document.getElementById("ov-baselines"); bl.innerHTML="";
-  baselines().forEach(b=>{
-    const c=el("div","card");
-    const comp = (()=>{ let v=[]; b.domains.forEach(d=>{ if(domApplicable(b,d)){const x=domainCompliance(b,d); if(x!==null)v.push(x);} }); return v.length? v.reduce((a,x)=>a+x,0)/v.length : null; })();
-    c.innerHTML = `<div class="eyebrow">${b.code}</div><h2 style="margin-bottom:6px">${b.name}</h2>
-      <div class="ratio">${b.counts.controls} controls · ${b.counts.domains} domains · ${b.counts.subdomains} sub domains</div>
+    [m===null? "-" : m.toFixed(1)+" / 5", "overall maturity"],
+  ]);
+  $("ov-baselines").innerHTML = baselines().map(b=>{
+    const comp = overDomains([b], domainCompliance);
+    return `<div><h2>${plain(b.name)}</h2>
+      <p>${b.counts.controls} controls in ${b.counts.domains} domains and ${b.counts.subdomains} sub domains</p>
       <div class="bar"><i style="width:${comp===null?0:Math.round(comp*100)}%"></i></div>
-      <div class="ratio" style="margin-top:8px">compliance ${fmtPct(comp)}</div>`;
-    bl.appendChild(c);
-  });
-  document.getElementById("ov-progress").textContent =
-    `You have assessed ${assessed} of ${totalC} controls. Set applicability first, then work through the Assess tab sub domain by sub domain.`;
+      <p>Compliance ${fmtPct(comp)}</p></div>`;
+  }).join("");
+  $("ov-progress").textContent = assessed
+    ? `You have marked ${assessed} of ${total} controls. The rest are in Assess, sub domain by sub domain.`
+    : "Begin with Applicability, then go through Assess sub domain by sub domain.";
   refreshHeader();
 }
 
 // ---------- applicability ----------
 function renderSoa(){
-  const body = document.getElementById("soa-body"); body.innerHTML="";
+  const body = $("soa-body"); body.innerHTML="";
   baselines().forEach(b=>{
-    const wrap = el("div","soa-baseline");
-    wrap.appendChild(el("h3", null, `<span class="tagcode">${b.code}</span> ${b.name}`));
+    const wrap = el("div","soa");
+    wrap.appendChild(el("h2", null, plain(b.name)));
     b.domains.forEach(d=>{
-      const dk = domKey(b,d);
       const drow = el("div","soa-row dom");
-      drow.appendChild(el("div","name", `Domain ${d.domain}. ${d.name}`));
-      drow.appendChild(seg(dk));
+      drow.appendChild(el("div","name", `${d.section}. ${d.name}`));
+      drow.appendChild(seg(domKey(b,d), d.name));
       wrap.appendChild(drow);
       d.subdomains.forEach(s=>{
         const sk = subKey(b,s);
         const srow = el("div","soa-row");
         srow.appendChild(el("div","name", `${s.num} ${s.name}<small>${subControls(s).length} controls</small>`));
-        srow.appendChild(seg(sk));
-        const j = el("div","just");
-        const disabled = state.soa[sk]!=="na";
-        j.innerHTML = `<textarea placeholder="Justification for Not Applicable (required by CBK)" ${disabled?'style="display:none"':''}>${(state.soa[sk+"::just"]||"")}</textarea>`;
-        j.querySelector("textarea").addEventListener("input", e=>{ state.soa[sk+"::just"]=e.target.value; save(); });
-        srow.appendChild(j);
+        srow.appendChild(seg(sk, s.name));
+        if(state.soa[sk]==="na"){
+          const j = el("div","just", `<textarea aria-label="Why ${s.num} does not apply" placeholder="Why it does not apply. The central bank asks for the reason."></textarea>`);
+          const t = j.querySelector("textarea");
+          t.value = state.soa[sk+"::just"]||"";
+          t.addEventListener("input", e=>{ state.soa[sk+"::just"]=e.target.value; save(); });
+          srow.appendChild(j);
+        }
         wrap.appendChild(srow);
       });
     });
     body.appendChild(wrap);
   });
 }
-function seg(key){
-  const cur = state.soa[key]==="na" ? "na" : "app";
-  const s = el("div","seg");
-  s.innerHTML = `<button data-v="app" class="${cur==='app'?'on-app':''}">Applicable</button><button data-v="na" class="${cur==='na'?'on-na':''}">Not applicable</button>`;
+function seg(key, name){
+  const na = state.soa[key]==="na";
+  const s = el("div","seg", `<button type="button" data-v="app" aria-pressed="${!na}">Applicable</button><button type="button" data-v="na" aria-pressed="${na}">Not applicable</button>`);
+  s.setAttribute("role","group"); s.setAttribute("aria-label", name);
   qsa("button", s).forEach(btn=>btn.onclick=()=>{
-    state.soa[key] = btn.dataset.v==="na" ? "na" : "app"; save(); renderSoa(); refreshHeader();
+    const y = scrollY;
+    state.soa[key] = btn.dataset.v; save(); renderSoa(); refreshHeader(); scrollTo(0,y);
   });
   return s;
 }
@@ -396,88 +509,82 @@ function seg(key){
 // ---------- assess ----------
 let current = null; // {b,d,s}
 function renderTree(){
-  const tree = document.getElementById("tree"); tree.innerHTML="";
+  const tree = $("tree"); const y = tree.scrollTop; tree.innerHTML="";
   baselines().forEach(b=>{
-    tree.appendChild(el("div","bl", b.code));
+    tree.appendChild(el("h2", null, plain(b.name)));
     b.domains.forEach(d=>{
-      const dv = el("div","dom", `${d.domain}. ${d.name}`);
       const subs = el("div","subs");
+      const dv = el("button","dom", `${d.section}. ${d.name}`); dv.type="button";
       d.subdomains.forEach(s=>{
         const {done,total}=subAssessedCount(s);
         const comp = subCompliance(b,d,s);
-        const applic = subApplicable(b,d,s);
-        const sv = el("div","sub"+(applic?"":" na")+(current&&current.s===s?" on":""));
-        const color = comp===null? "var(--line2)" : comp>=1? "var(--ok)" : comp>=0.5? "var(--warn)" : "var(--bad)";
-        sv.innerHTML = `<span class="dotm" style="background:${color}"></span> ${s.num} ${s.name}<span class="mini">${done}/${total}</span>`;
-        sv.onclick = ()=>{ current={b,d,s}; renderTree(); renderAssessMain(); };
+        const color = comp===1? "var(--ok)" : comp>=0.5? "var(--half)" : "var(--bad)";
+        const sv = el("button","sub"+(subApplicable(b,d,s)?"":" na"),
+          `<span>${s.num} ${s.name}</span><span class="count">${done}/${total}</span><span class="bar"><i style="width:${Math.round((comp||0)*100)}%;background:${color}"></i></span>`);
+        sv.type="button";
+        if(current && current.s===s) sv.setAttribute("aria-current","true");
+        sv.onclick = ()=>{
+          current={b,d,s}; renderTree(); renderAssessMain();
+          const top = $("assess-main").getBoundingClientRect().top;
+          if(matchMedia("(max-width: 900px)").matches) scrollBy(0, top-130); else scrollTo(0,0);
+        };
         subs.appendChild(sv);
       });
-      dv.onclick = ()=> subs.style.display = subs.style.display==="none"?"":"none";
+      dv.setAttribute("aria-expanded","true");
+      dv.onclick = ()=>{ subs.hidden = !subs.hidden; dv.setAttribute("aria-expanded", String(!subs.hidden)); };
       tree.appendChild(dv); tree.appendChild(subs);
     });
   });
+  tree.scrollTop = y;
 }
 function renderAssessMain(){
-  const m = document.getElementById("assess-main");
-  if(!current){ m.innerHTML='<p class="sub">Pick a sub domain on the left to begin.</p>'; return; }
+  const m = $("assess-main");
+  if(!current){ m.innerHTML='<h1>Choose a sub domain</h1><p class="intro">Pick one from the list and its controls open here. The bar under each name shows how much of it is compliant, and the figure beside it how many controls you have marked.</p>'; return; }
   const {b,d,s} = current;
-  const applic = subApplicable(b,d,s);
   const comp = subCompliance(b,d,s);
   const {done,total} = subAssessedCount(s);
-  m.innerHTML="";
-  const head = el("div","panel-head");
-  head.innerHTML = `<div><div class="crumbs">${b.code} · Domain ${d.domain} ${d.name} · ${s.num}</div><h2>${s.name}</h2></div>
-    <div style="margin-left:auto;text-align:right"><div class="ratio">compliance ${fmtPct(comp)}</div><div class="ratio">${done}/${total} assessed</div></div>`;
-  m.appendChild(head);
+  const sk = subKey(b,s);
+  m.innerHTML = `<div class="head"><div><p class="where">${plain(b.name)}, ${d.name}</p><h1>${s.num} ${s.name}</h1></div>
+    <p class="state">Compliance ${fmtPct(comp)}<br>${done} of ${total} controls marked</p></div>`;
+  if(!subApplicable(b,d,s)) m.appendChild(el("p","note gap-top","This sub domain is marked as not applicable, so it is left out of the scores. Change that in Applicability if you want to assess it."));
 
-  if(!applic){ m.appendChild(el("div","note", "This sub domain is marked Not Applicable in the Statement of Applicability, so it is excluded from the scores. Change it on the Applicability tab to assess it.")); }
-
-  // maturity box
-  const maxM = maxMaturity(b,d,s);
-  const curM = subMaturity(b,d,s);
-  const mb = el("div","matbox");
-  let lvlHtml = "";
-  for(let l=1;l<=5;l++){
-    const dis = l>maxM;
-    lvlHtml += `<button class="lvl${curM===l?' on':''}" data-l="${l}" ${dis?'disabled':''} title="${MLABEL[l]}"><b>${l}</b><span>${MLABEL[l]}</span></button>`;
-  }
-  mb.innerHTML = `<h4>Sub domain maturity</h4>
-    <div class="hint">A five level scale. Baseline (3) or higher requires full compliance with every applicable control in this sub domain.</div>
-    <div class="levels">${lvlHtml}</div>
-    ${maxM<3 ? '<div class="gatemsg">Locked above Ad hoc (2) until this sub domain is fully compliant. Currently '+fmtPct(comp)+'.</div>':''}
-    <div class="just" style="margin-top:12px"><textarea placeholder="Rationale and supporting commentary for the maturity level">${(state.maturity[subKey(b,s)]||{}).rationale||""}</textarea></div>`;
-  qsa(".lvl", mb).forEach(btn=>btn.onclick=()=>{
-    if(btn.disabled) return;
-    const sk=subKey(b,s); state.maturity[sk]=state.maturity[sk]||{};
-    state.maturity[sk].level = (state.maturity[sk].level===+btn.dataset.l)? null : +btn.dataset.l;
-    save(); renderAssessMain(); renderTree(); refreshHeader();
+  // maturity
+  const max = maxMaturity(b,d,s), now = subMaturity(b,d,s);
+  const mb = el("div","maturity", `<h2>Maturity of this sub domain</h2>
+    <p>${max<3 ? "Levels 3 to 5 open when every applicable control is compliant." : "Every applicable control is compliant, so all five levels are open."}</p>
+    <div class="levels" role="group" aria-label="Maturity level">${[1,2,3,4,5].map(l=>`<button type="button" data-l="${l}" aria-pressed="${now===l}" ${l>max?"disabled":""}><b>${l}</b>${MLABEL[l]}</button>`).join("")}</div>
+    <textarea aria-label="Reason for the level" placeholder="Why this level, and what supports it"></textarea>`);
+  qsa("[data-l]", mb).forEach(btn=>btn.onclick=()=>{
+    const r = state.maturity[sk] = state.maturity[sk]||{};
+    r.level = now===+btn.dataset.l ? null : +btn.dataset.l;
+    save(); renderAssessMain(); refreshHeader();
   });
-  mb.querySelector("textarea").addEventListener("input",e=>{ const sk=subKey(b,s); state.maturity[sk]=state.maturity[sk]||{}; state.maturity[sk].rationale=e.target.value; save(); });
+  const why = mb.querySelector("textarea");
+  why.value = (state.maturity[sk]||{}).rationale||"";
+  why.addEventListener("input",e=>{ const r = state.maturity[sk] = state.maturity[sk]||{}; r.rationale=e.target.value; save(); });
   m.appendChild(mb);
 
-  m.appendChild(el("div","controls-progress", `${subControls(s).length} controls in this sub domain`));
-
-  // controls, grouped by control area
+  // controls, by control area
   s.areas.forEach(a=>{
-    const ah = el("div"); ah.style.cssText="font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 8px";
-    ah.textContent = `${a.num} ${a.name}`;
-    m.appendChild(ah);
+    m.appendChild(el("h2","area", `${a.num} ${a.name}`));
     a.controls.forEach(c=>{
-      const st = (state.controls[c.key]||{}).status;
-      const cv = el("div","ctrl");
-      cv.innerHTML = `<div class="cid">${c.id}</div><div class="ctext">${escapeHtml(c.text)}</div>
-        <div class="statusseg">
-          <button data-v="compliant" class="${st==='compliant'?'on-c':''}">Compliant</button>
-          <button data-v="noncompliant" class="${st==='noncompliant'?'on-n':''}">Non compliant</button>
-          <button data-v="na" class="${st==='na'?'on-na':''}">N/A</button>
-        </div>
-        <div class="evidence"><input placeholder="Evidence or note" value="${escapeAttr((state.controls[c.key]||{}).note||'')}"></div>`;
-      qsa(".statusseg button", cv).forEach(btn=>btn.onclick=()=>{
-        state.controls[c.key]=state.controls[c.key]||{};
-        state.controls[c.key].status = (state.controls[c.key].status===btn.dataset.v)? null : btn.dataset.v;
-        save(); renderAssessMain(); renderTree(); refreshHeader();
+      const st = statusOf(c);
+      const cv = el("div","ctrl", `<b>${c.id}</b><div><p>${escapeHtml(c.text)}</p>
+        <div class="answer">
+          <div class="seg" role="group" aria-label="State of ${c.id}">
+            <button type="button" data-v="compliant" aria-pressed="${st==="compliant"}">Compliant</button>
+            <button type="button" data-v="noncompliant" aria-pressed="${st==="noncompliant"}">Non compliant</button>
+            <button type="button" data-v="na" aria-pressed="${st==="na"}">Not applicable</button>
+          </div>
+          <input type="text" aria-label="Evidence or note for ${c.id}" placeholder="Evidence or note" value="${escapeAttr((state.controls[c.key]||{}).note||"")}">
+        </div></div>`);
+      qsa(".seg button", cv).forEach(btn=>btn.onclick=()=>{
+        const r = state.controls[c.key] = state.controls[c.key]||{};
+        r.status = (r.status===btn.dataset.v)? null : btn.dataset.v;
+        const y = scrollY;
+        save(); renderAssessMain(); renderTree(); refreshHeader(); scrollTo(0,y);
       });
-      cv.querySelector("input").addEventListener("input",e=>{ state.controls[c.key]=state.controls[c.key]||{}; state.controls[c.key].note=e.target.value; save(); });
+      cv.querySelector("input").addEventListener("input",e=>{ const r = state.controls[c.key] = state.controls[c.key]||{}; r.note=e.target.value; save(); });
       m.appendChild(cv);
     });
   });
@@ -485,125 +592,114 @@ function renderAssessMain(){
 
 // ---------- dashboard ----------
 function renderDashboard(){
-  const stats=document.getElementById("db-stats"); stats.innerHTML="";
-  const oc=overall("c"), om=overall("m");
-  let naC=0, compC=0, ncC=0;
-  eachControl((b,d,s,a,c)=>{ const st=(state.controls[c.key]||{}).status; if(st==="na")naC++; else if(st==="compliant")compC++; else if(st==="noncompliant")ncC++; });
-  [[fmtPct(oc),"overall compliance"],[om===null?"-":om.toFixed(1)+" / 5","overall maturity ("+(om?MLABEL[Math.round(om)]:"-")+")"],[compC,"compliant controls"],[ncC,"non compliant controls"]]
-    .forEach(([n,l])=>{ const s=el("div","stat"); s.innerHTML=`<div class="n pct">${n}</div><div class="l">${l}</div>`; stats.appendChild(s); });
+  const om=overall("m");
+  let compC=0, ncC=0;
+  eachControl((b,d,s,a,c)=>{ const st=statusOf(c); if(st==="compliant")compC++; else if(st==="noncompliant")ncC++; });
+  figures("db-stats", [
+    [fmtPct(overall("c")),"overall compliance"],
+    [om===null?"-":om.toFixed(1)+" / 5","overall maturity"],
+    [compC,"controls compliant"],
+    [ncC,"controls non compliant"],
+  ]);
+  $("db-bars").innerHTML = baselines().map(b=>b.domains.filter(d=>domApplicable(b,d)).map(d=>{
+    const c=domainCompliance(b,d);
+    return `<div><div>${d.name}<small>${plain(b.name)}</small></div>
+      <div class="bar"><i style="width:${c===null?0:Math.round(c*100)}%"></i></div>
+      <div class="v">${fmtPct(c)}</div><div class="m">${fmtMat(domainMaturity(b,d))}</div></div>`;
+  }).join("")).join("");
 
-  const bars=document.getElementById("db-bars"); bars.innerHTML="";
-  baselines().forEach(b=>b.domains.forEach(d=>{
-    if(!domApplicable(b,d)) return;
-    const c=domainCompliance(b,d), mm=domainMaturity(b,d);
-    const row=el("div","dbar-row");
-    const col = mm===null?"var(--faint)":["","var(--l1)","var(--l2)","var(--l3)","var(--l4)","var(--l5)"][Math.round(mm)];
-    row.innerHTML = `<div class="dn">${d.name}<small>${b.code}</small></div>
-      <div class="dbar-track"><div class="dbar-fill" style="width:${c===null?0:Math.round(c*100)}%"></div></div>
-      <div class="dv">${fmtPct(c)}</div>
-      <div style="width:96px;flex:none"><span class="mlvl-chip" style="background:${col}">${mm===null?'-':'M'+mm.toFixed(1)}</span></div>`;
-    bars.appendChild(row);
-  }));
-
-  const rd=document.getElementById("db-radars"); rd.innerHTML="";
+  const rd=$("db-radars"); rd.innerHTML="";
   baselines().forEach(b=>{
     const doms = b.domains.filter(d=>domApplicable(b,d));
-    const vals = doms.map(d=>({label:shorten(d.name), v: domainMaturity(b,d)||0}));
-    const card=el("div","radar-card");
-    card.innerHTML = `<h4>${b.name}</h4><div class="rc-code">${b.code} · maturity by domain</div>`;
-    card.appendChild(radarSVG(vals));
+    const vals = doms.map(d=>domainMaturity(b,d));
+    const card=el("div", null, `<h3>${plain(b.name)}</h3>`);
+    card.appendChild(radarSVG(doms.map((d,i)=>({n:d.section, v:vals[i]||0}))));
+    card.appendChild(el("ol", null, doms.map((d,i)=>`<li><span>${d.section}</span>${d.name}<b>${vals[i]===null?"-":vals[i].toFixed(1)}</b></li>`).join("")));
     rd.appendChild(card);
   });
 }
-function shorten(n){ return n.length>18? n.slice(0,17)+"…":n; }
+// one spoke for each domain, numbered as in the list under it, with a ring for each of the five levels
 function radarSVG(items){
-  const N=items.length, R=78, cx=110, cy=100, max=5;
-  const ns="http://www.w3.org/2000/svg";
-  const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox","0 0 220 200"); svg.setAttribute("width","100%"); svg.style.maxWidth="240px";
-  function pt(i,r){ const ang=-Math.PI/2 + i*2*Math.PI/N; return [cx+r*Math.cos(ang), cy+r*Math.sin(ang)]; }
-  for(let ring=1;ring<=max;ring++){
-    let d="";
-    for(let i=0;i<N;i++){ const [x,y]=pt(i,R*ring/max); d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); }
-    d+="Z"; const p=document.createElementNS(ns,"path"); p.setAttribute("d",d); p.setAttribute("fill","none"); p.setAttribute("stroke","#e2e8f2"); p.setAttribute("stroke-width","1"); svg.appendChild(p);
-  }
-  for(let i=0;i<N;i++){ const [x,y]=pt(i,R); const l=document.createElementNS(ns,"line"); l.setAttribute("x1",cx);l.setAttribute("y1",cy);l.setAttribute("x2",x);l.setAttribute("y2",y);l.setAttribute("stroke","#e2e8f2");svg.appendChild(l); }
-  let d="";
-  items.forEach((it,i)=>{ const [x,y]=pt(i, R*Math.max(it.v,0.02)/max); d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); });
-  if(N>0) d+="Z";
-  const area=document.createElementNS(ns,"path"); area.setAttribute("d",d); area.setAttribute("fill","#0e7c8633"); area.setAttribute("stroke","#0e7c86"); area.setAttribute("stroke-width","1.5"); svg.appendChild(area);
+  const N=items.length, R=78, cx=110, cy=104, max=5, ns="http://www.w3.org/2000/svg";
+  const pt=(i,r)=>{ const ang=-Math.PI/2 + i*2*Math.PI/N; return [cx+r*Math.cos(ang), cy+r*Math.sin(ang)]; };
+  const path=rs=>rs.map((r,i)=>{ const [x,y]=pt(i,r); return (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); }).join("")+(rs.length?"Z":"");
+  let out="";
+  for(let ring=1;ring<=max;ring++) out+=`<path d="${path(items.map(()=>R*ring/max))}" fill="none" stroke="#dbe2e8"/>`;
+  items.forEach((it,i)=>{ const [x,y]=pt(i,R), [tx,ty]=pt(i,R+13); out+=`<path d="M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#dbe2e8"/><text x="${tx.toFixed(1)}" y="${(ty+3.5).toFixed(1)}" text-anchor="middle" font-size="10" fill="#4c5c6b">${it.n}</text>`; });
+  if(items.some(it=>it.v)) out+=`<path d="${path(items.map(it=>R*Math.max(it.v,0.02)/max))}" fill="#143d59" fill-opacity=".2" stroke="#143d59" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox","0 0 220 208"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Maturity by domain, from 0 to 5"); svg.innerHTML=out;
   return svg;
 }
 
-// ---------- data ----------
-
-// ---------- gaps and remediation ----------
+// ---------- gaps ----------
 const PRIOS=["High","Medium","Low"], RSTATUS=["Open","In progress","Done"];
-function gapList(){ let out=[]; eachControl((b,d,s,a,c)=>{ if(subApplicable(b,d,s)&&(state.controls[c.key]||{}).status==="noncompliant") out.push({b,d,s,a,c}); }); return out; }
+function gapList(){ let out=[]; eachControl((b,d,s,a,c)=>{ if(subApplicable(b,d,s)&&statusOf(c)==="noncompliant") out.push({b,d,s,a,c}); }); return out; }
 function rem(key){ return state.remediation[key]||{}; }
 function setRem(key,field,val){ state.remediation[key]=state.remediation[key]||{}; state.remediation[key][field]=val; save(); }
-function optionsHtml(list,cur){ var o=""; for(var i=0;i<list.length;i++){ o+="<option"+(list[i]===cur?" selected":"")+">"+list[i]+"</option>"; } return o; }
+function optionsHtml(list,cur){ return list.map(v=>`<option${v===cur?" selected":""}>${v}</option>`).join(""); }
 function renderGaps(){
   const gaps=gapList();
-  const stats=document.getElementById("gap-stats"); stats.innerHTML="";
-  let high=0,med=0,low=0,done=0;
-  gaps.forEach(g=>{ const r=rem(g.c.key); const p=r.priority||"Medium"; if(p==="High")high++; else if(p==="Low")low++; else med++; if((r.status||"Open")==="Done")done++; });
-  [[gaps.length,"open gaps"],[high,"high priority"],[med+low,"medium or low"],[gaps.length?Math.round(done/gaps.length*100)+"%":"\u2014","remediated"]]
-    .forEach(([n,l])=>{ const d=el("div","stat"); d.innerHTML=`<div class="n">${n}</div><div class="l">${l}</div>`; stats.appendChild(d); });
-  const body=document.getElementById("gap-body"); body.innerHTML="";
-  if(!gaps.length){ body.appendChild(el("div","note no-print","No non compliant controls in your applicable scope yet. Mark controls in the Assess tab and any gaps will appear here, ready to plan.")); return; }
+  const count=fn=>gaps.filter(g=>fn(rem(g.c.key))).length;
+  const high=count(r=>r.priority==="High"), done=count(r=>r.status==="Done");
+  figures("gap-stats", [[gaps.length-done,"gaps still to close"],[high,"high priority"],[gaps.length-high,"medium or low"],[gaps.length?Math.round(done/gaps.length*100)+"%":"-","closed"]]);
+  const body=$("gap-body"); body.innerHTML="";
+  $("btn-gapcsv").disabled=!gaps.length;
+  if(!gaps.length){ body.appendChild(el("p","intro","No control is marked non compliant yet. When you mark one in Assess it appears here.")); return; }
   let curKey="";
   gaps.forEach(g=>{
-    const gk=g.b.code+"|"+g.d.domain+"|"+g.s.num;
-    if(gk!==curKey){ curKey=gk; const h=el("div","gap-group"); h.innerHTML=`<span class="tagcode">${g.b.code}</span> ${g.d.name} \u00b7 ${g.s.num} ${g.s.name}`; body.appendChild(h); }
+    const gk=subKey(g.b,g.s);
+    if(gk!==curKey){ curKey=gk; body.appendChild(el("h3","gap-group",`${g.s.num} ${g.s.name} <span class="quiet">${plain(g.b.name)}</span>`)); }
     const r=rem(g.c.key);
-    const row=el("div","gap");
-    row.setAttribute("data-prio", r.priority||"Medium");
-    row.innerHTML=`
-      <div class="gap-c"><span class="cid">${g.c.id}</span><div class="gap-text">${escapeHtml(g.c.text)}</div></div>
+    const row=el("div","gap",`<b>${g.c.id}</b><p>${escapeHtml(g.c.text)}</p>
       <div class="gap-fields">
         <label>Priority<select data-f="priority">${optionsHtml(PRIOS, r.priority||"Medium")}</select></label>
         <label>Status<select data-f="status">${optionsHtml(RSTATUS, r.status||"Open")}</select></label>
-        <label>Owner<input data-f="owner" value="${escapeAttr(r.owner||"")}" placeholder="Team or person"></label>
-        <label>Target<input data-f="target" type="date" value="${escapeAttr(r.target||"")}"></label>
-      </div>
-      <div class="gap-action"><input data-f="action" value="${escapeAttr(r.action||"")}" placeholder="Remediation action"></div>`;
+        <label>Owner<input data-f="owner" type="text" value="${escapeAttr(r.owner||"")}"></label>
+        <label>Date<input data-f="target" type="date" value="${escapeAttr(r.target||"")}"></label>
+        <label class="wide">What will be done<input data-f="action" type="text" value="${escapeAttr(r.action||"")}"></label>
+      </div>`);
+    row.setAttribute("data-prio", r.priority||"Medium");
     qsa("[data-f]", row).forEach(inp=>{
-      const evn=inp.tagName==="SELECT"?"change":"input";
-      inp.addEventListener(evn, e=>{ setRem(g.c.key, inp.dataset.f, e.target.value); if(inp.dataset.f==="priority"||inp.dataset.f==="status") renderGaps(); });
+      const pick=inp.tagName==="SELECT";
+      inp.addEventListener(pick?"change":"input", e=>{ setRem(g.c.key, inp.dataset.f, e.target.value); if(pick){ const y=scrollY; renderGaps(); scrollTo(0,y); } });
     });
     body.appendChild(row);
   });
 }
-function csvCell(v){ v=(v==null?"":String(v)); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
-document.getElementById("btn-gapcsv").onclick=()=>{
+function csvCell(v){
+  v=(v==null?"":String(v));
+  if(/^[=+\-@]/.test(v)) v="'"+v;   // a cell that starts so would run as a formula in a spreadsheet
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function download(text,type,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
+$("btn-gapcsv").onclick=()=>{
   const rows=[["Baseline","Domain","Sub domain","Control ID","Control","Priority","Status","Owner","Target","Action"]];
   gapList().forEach(g=>{ const r=rem(g.c.key); rows.push([g.b.code,g.d.name,g.s.num+" "+g.s.name,g.c.id,g.c.text,r.priority||"Medium",r.status||"Open",r.owner||"",r.target||"",r.action||""]); });
-  const csv=rows.map(row=>row.map(csvCell).join(",")).join("\n");
-  const blob=new Blob([csv],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="corf-remediation-plan.csv"; a.click();
+  download(rows.map(row=>row.map(csvCell).join(",")).join("\n"),"text/csv","corf-remediation-plan.csv");
 };
 
+// ---------- data ----------
 function renderData(){
-  const box=document.getElementById("data-summary");
-  let assessed=0,total=0; eachControl((b,d,s,a,c)=>{ total++; if((state.controls[c.key]||{}).status)assessed++; });
-  const naSub = Object.keys(state.soa).filter(k=>state.soa[k]==="na"&&!k.includes("::")).length;
-  box.innerHTML = `<h2>Current assessment</h2>
-    <p class="ratio">${assessed} of ${total} controls assessed · ${naSub} items marked not applicable · last saved ${state.meta.updated? new Date(state.meta.updated).toLocaleString() : "not yet"}</p>`;
+  let assessed=0,total=0; eachControl((b,d,s,a,c)=>{ total++; if(statusOf(c))assessed++; });
+  const na = Object.keys(state.soa).filter(k=>state.soa[k]==="na"&&!k.includes("::")).length;
+  $("data-summary").innerHTML = `<h2>What is saved here now</h2>
+    <p class="intro">${assessed} of ${total} controls marked. Domains and sub domains left out: ${na}. ${state.meta.updated? "Last saved "+new Date(state.meta.updated).toLocaleString()+"." : "Nothing has been saved yet."}</p>`;
 }
-document.getElementById("btn-export").onclick=()=>{
-  const blob=new Blob([JSON.stringify({framework:"CORF",version:CATALOG.version,exported:new Date().toISOString(),assessment:state},null,2)],{type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="corf-assessment.json"; a.click();
-};
-document.getElementById("imp").onchange=(e)=>{
+$("btn-export").onclick=()=>download(JSON.stringify({framework:"CORF",version:CATALOG.version,exported:new Date().toISOString(),assessment:state},null,2),"application/json","corf-assessment.json");
+$("imp").onchange=(e)=>{
   const f=e.target.files[0]; if(!f)return; const r=new FileReader();
-  r.onload=()=>{ try{ const j=JSON.parse(r.result); state=Object.assign(blank(), j.assessment||j); save(); renderData(); refreshHeader(); alert("Assessment imported."); }catch(err){ alert("Could not read that file."); } };
+  r.onload=()=>{ try{ const j=JSON.parse(r.result); state=Object.assign(blank(), j.assessment||j); save(); renderData(); refreshHeader(); alert("The assessment is loaded."); }catch(err){ alert("That file could not be read."); } };
   r.readAsText(f);
 };
-document.getElementById("btn-print").onclick=()=>window.print();
-document.getElementById("btn-reset").onclick=()=>{ if(confirm("Clear all applicability choices, control statuses, and maturity levels? This cannot be undone.")){ state=blank(); save(); renderData(); refreshHeader(); } };
+// the printed report is the overview, the dashboard and the gaps, whatever tab is on the screen
+addEventListener("beforeprint", ()=>{ renderOverview(); renderDashboard(); renderGaps(); });
+$("btn-print").onclick=()=>window.print();
+$("btn-reset").onclick=()=>{ if(confirm("Clear what applies, every control, the maturity levels and the plan? This cannot be undone.")){ state=blank(); current=null; save(); renderData(); refreshHeader(); } };
 
 function escapeHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function escapeAttr(s){ return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function escapeAttr(s){ return escapeHtml(s).replace(/"/g,"&quot;"); }
 
 renderOverview();
 </script>
-</body></html>
+</body>
+</html>

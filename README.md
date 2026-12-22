@@ -1,69 +1,116 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="CORF Workbook">
+  </picture>
+</p>
+<!-- /logo -->
+
 # CORF Workbook
 
-An independent, open tool for assessing against the **Central Bank of Kuwait Cyber and Operational Resilience Framework (CORF)**, version 1.0.
+A workbook for assessing a bank against the Cyber and Operational Resilience Framework of the Central Bank of Kuwait (CORF), version 1.0 of December 2025. It is one HTML file that runs in the browser, online or off. It holds the text of each control, works out compliance and maturity from what you mark, and keeps everything on your machine.
 
-The CORF is CBK's resilience first successor to the 2020 Cybersecurity Framework, issued in December 2025 and mandatory for every entity CBK regulates. Its requirements live in three control baselines totalling 876 controls, assessed on two layers: control level compliance and sub domain maturity, rolled up to an overall posture.
+Open it at **https://siteq8.github.io/CORF/**, or go straight to the [workbook](https://siteq8.github.io/CORF/workbook.html).
 
-This repository provides a self contained, offline **assessment workbook** that does that assessment for you, plus the **control catalog** as open data and the **extractor** that produced it.
+![The workbook on one sub domain, with its maturity level and its controls](docs/about/shot-en.webp)
 
-**Live:** https://siteq8.github.io/CORF/ &nbsp;·&nbsp; **Open the workbook:** https://siteq8.github.io/CORF/workbook.html
+## Use it
 
----
+Visit the site, or clone the repository and open `docs/workbook.html`. There is nothing to install. Then work through the tabs in this order:
 
-## What is in here
+1. **Applicability.** Mark each domain and sub domain as applicable or not, and write the reason for anything you leave out. This is the framework's Statement of Applicability. What is left out does not count in any score.
+2. **Assess, the controls.** Choose a sub domain and mark its controls compliant, non compliant or not applicable, with the evidence beside each one.
+3. **Assess, the maturity.** Choose a level from one to five for the sub domain and write why. Levels three to five stay locked until every applicable control is compliant.
+4. **Dashboard.** Overall compliance and maturity, a bar for each domain and a radar for each baseline.
+5. **Gaps.** Every control marked non compliant, with a priority, an owner, a date and a status. The plan downloads as CSV.
+6. **Data.** Export the assessment to a JSON file, load it on another machine, or print it to PDF.
 
-| File | What it is |
-| --- | --- |
-| `docs/workbook.html` | The assessment workbook. A single HTML file, no dependencies, runs offline. Open it in any modern browser. |
-| `docs/index.html` | The explainer and how to use guide (the project landing page). |
-| `docs/corf-catalog.json` | The full CORF control catalog as structured JSON: three baselines, domains, sub domains, control areas, and controls. |
-| `extract_catalog.py` | The script that extracts the catalog from the published CORF PDF, for reproducibility. |
+The workbook saves in the browser's own storage. It has no server, no account and no tracking, and its security policy stops it from sending anything out.
 
-## The workbook
+## How the scores add up
 
-Everything runs in your browser. There is no server, no account, and no telemetry. Nothing you enter is ever transmitted anywhere, so a regulatory self assessment stays entirely on your machine. Work through five steps:
+- **Compliance** of a sub domain is the share of its applicable controls marked compliant. A control you have not marked yet counts as not compliant. A domain is the average of its sub domains, and the overall score is the average of the domains.
+- **Maturity** is the level you set for each sub domain: 1 Initial, 2 Ad hoc, 3 Baseline, 4 Advanced, 5 Innovative. It is averaged in the same way. Baseline and above need full compliance in that sub domain.
 
-1. **Applicability** - declare each domain and sub domain Applicable or Not applicable, with a justification where it does not apply. This mirrors the CORF Statement of Applicability. Not applicable items drop out of every score.
-2. **Assess** - for each control, choose Compliant, Non compliant, or Not applicable, and record the supporting evidence.
-3. **Maturity** - set a level from one to five for each sub domain. The workbook enforces the CORF rule: you cannot select Baseline (level 3) or higher until every applicable control in the sub domain is compliant.
-4. **Dashboard** - read the roll up: overall compliance and maturity, a compliance bar for every domain, and a maturity radar for each baseline.
-5. **Gaps** - every control marked Non compliant becomes a tracked gap with a priority, owner, target date, and status. Export the remediation plan as CSV.
-6. **Data** - export your assessment to JSON to back it up or hand it to a colleague, import it back, or print a clean report.
+## The controls
 
-## How the scoring works
+| Baseline | Code | Domains | Sub domains | Controls in the workbook | Stated by CBK |
+| --- | --- | --- | --- | --- | --- |
+| Cyber Resilience Baselines | CRB | 6 | 33 | 516 | 519 |
+| Operational Resilience Baselines | ORB | 8 | 17 | 148 | 146 |
+| Third Party Risk Management Baselines | TPRM | 13 | 43 | 210 | 211 |
+| **Total** | | **27** | **93** | **874** | **876** |
 
-The workbook computes scores the way the CORF describes:
+The summary at the head of the document states 876 controls, while its pages number 875. The workbook holds all of these but one: control 3.2.3.1 of the third party baseline, on page 350, which the script did not pick up. Two operational domains, third party resilience and cyber resilience, have no controls of their own and point to the other two baselines.
 
-- **Compliance.** A sub domain's compliance is the share of its applicable controls marked compliant, with Not applicable controls left out. Domain compliance is the average across its sub domains, and the overall score is the average across domains.
-- **Maturity.** You set a level per sub domain on a five level scale (1 Initial, 2 Ad hoc, 3 Baseline, 4 Advanced, 5 Innovative). Domain maturity is the average of its sub domains, and overall maturity is the average across domains. The scale is progressive: Baseline or higher requires full compliance in that sub domain.
+The list is in `docs/corf-catalog.json`: baselines, domains, sub domains, control areas and the text of each control. Numbers repeat from one baseline to the next, so every control also has a key such as `CRB:8.4.1.2`.
 
-## The control catalog
-
-`docs/corf-catalog.json` holds the three baselines with their full hierarchy and control text:
-
-| Baseline | Code | Domains | Sub domains | Controls (extracted / official) |
-| --- | --- | --- | --- | --- |
-| Cyber Resilience Baselines | CRB | 6 | 33 | 516 / 519 |
-| Operational Resilience Baselines | ORB | 8 | 17 | 148 / 146 |
-| Third Party Risk Management Baselines | TPRM | 13 | 43 | 210 / 211 |
-| **Total** | | **27** | **93** | **874 / 876** |
-
-Each control carries a globally unique key of the form `CODE:id` (for example `CRB:4.1.1.1`), since the numeric ids repeat across baselines.
-
-The catalog is extracted programmatically from the published CORF v1.0 document. 874 of the 876 controls are captured and the sub domain counts match the framework exactly. A small residual difference remains in two baselines and should be reconciled against the source before formal use. Regenerate with:
+To read the controls out of the PDF again, save the framework as `corf.pdf` in this folder and run:
 
 ```
 pip install pdfplumber
 python3 extract_catalog.py
+python3 build.py
 ```
 
-## Running it
+`build.py` puts the list inside `_workbook_template.html` and writes `docs/workbook.html`.
 
-No build step. Either visit the live site above, or clone the repository and open `docs/workbook.html` directly in a browser. It works from `file://` and offline.
+| File | What it is |
+| --- | --- |
+| `docs/index.html` | The front page, with one sub domain to try |
+| `docs/workbook.html` | The workbook, in one file |
+| `docs/corf-catalog.json` | The list of controls |
+| `_workbook_template.html` | The source of the workbook |
 
-## Disclaimer
+## What it does not do
 
-This is an independent, open source aid. It is not affiliated with, endorsed by, or produced by the Central Bank of Kuwait. It is not the official CORF toolkit and not a substitute for a CBK approved assessor. It encodes the assessment methodology described in the framework to help entities prepare. Always refer to the official CORF documents for authoritative requirements, and validate the extracted catalog against the source.
+- It is not the central bank's own toolkit, and it does not replace an assessor the bank has approved.
+- It does not work out the supervisory tier, which the bank sets from an entity's inherent risk.
+- The control text was read from the PDF by a script. Check it against the [official document](https://www.cbk.gov.kw/en/images/corf-170113_v10_tcm10-170113.pdf) before formal use.
+- It is in English only. For Arabic, and for what matches each control area in ISO 27001, PCI DSS and SWIFT, use [Sadu](https://sadu.3li.info/), the register of the framework that is kept up to date.
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+CORF Workbook is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the bank reissues its document, a script reads the controls out of it again. What changed between the two lists shows which paragraphs of the book to revise. It adds:
+
+- The rule that ties maturity to compliance, with no Baseline level until every control is met (chapter 4, Laws, Regulations, and Standards)
+- A full exercise on one sub domain, from the statement of applicability to the plan for its gaps (chapter 17, Financial Services Security)
+- What the central bank asks for in continuity and recovery, control by control (chapter 23, Cyber Resilience and National Strategy)
+
+The [About page](https://siteq8.github.io/CORF/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+دفتر عمل تقيس به البنوك التزامها بإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، ففيه كل ضابط بنصه الإنجليزي، ومنه تحسب نسبة الالتزام ودرجة النضج.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين تصدر نسخة معدلة من الوثيقة يستخرج منها نص الضوابط من جديد، فيظهر ما تغير فيها وتراجع عليه فقرات الكتاب.
+
+- تمرين كامل على مجال فرعي واحد، يبدأ ببيان قابلية التطبيق وينتهي بخطة لسد الفجوات (الفصل 3، إدارة المخاطر)
+- القاعدة التي تربط النضج بالالتزام، فلا يبلغ المجال الفرعي المستوى الأساسي قبل أن تكتمل ضوابطه (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- ما يطلبه البنك المركزي في الاستمرارية والتعافي، ضابطا ضابطا (الفصل 16، استمرارية الأعمال والتعافي من الكوارث)
+
+في [صفحة عن الأداة](https://siteq8.github.io/CORF/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
