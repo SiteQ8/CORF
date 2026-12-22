@@ -5,6 +5,8 @@
 - New front page with one subdomain to try, a notice on the first visit and a tour. The workbook has a tour of its own.
 - New look for the workbook, on a phone as well as a desk.
 - Printing gives the overview, the dashboard and the gaps, whatever tab is open. It used to print the open tab only.
+- With the keyboard you stay on the button you pressed. Every mark used to send you back to the top of the page.
+- `node --test` checks the rules of the scores and the count of the controls.
 - A maturity level above Ad hoc no longer counts once one of its controls is marked non compliant.
 - Domains carry the numbers of the document, so 8.1 stands under 8. The radars have their numbers and a list of the domains.
 - Notes that hold HTML are shown as text.

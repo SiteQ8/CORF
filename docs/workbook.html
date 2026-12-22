@@ -428,6 +428,13 @@ const $ = id => document.getElementById(id);
 const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
 const many = (n,one,more) => n===1 ? one : more;
 function qsa(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+// a press draws its part of the page again, so the keyboard is put back on the same button
+function again(id, draw){
+  const all=()=>qsa("button,input,select,textarea", $(id)), at=all().indexOf(document.activeElement);
+  draw();
+  const back=all()[at];
+  if(back) back.focus({preventScroll:true});
+}
 function refreshHeader(){
   $("hdr-comp").textContent = fmtPct(overall("c"));
   const m = overall("m");
@@ -505,7 +512,7 @@ function seg(key, name){
   s.setAttribute("role","group"); s.setAttribute("aria-label", name);
   qsa("button", s).forEach(btn=>btn.onclick=()=>{
     const y = scrollY;
-    state.soa[key] = btn.dataset.v; save(); renderSoa(); refreshHeader(); scrollTo(0,y);
+    state.soa[key] = btn.dataset.v; save(); again("soa-body", renderSoa); refreshHeader(); scrollTo(0,y);
   });
   return s;
 }
@@ -528,7 +535,7 @@ function renderTree(){
         sv.type="button";
         if(current && current.s===s) sv.setAttribute("aria-current","true");
         sv.onclick = ()=>{
-          current={b,d,s}; renderTree(); renderAssessMain();
+          current={b,d,s}; again("tree", renderTree); renderAssessMain();
           const top = $("assess-main").getBoundingClientRect().top;
           if(matchMedia("(max-width: 900px)").matches) scrollBy(0, top-130); else scrollTo(0,0);
         };
@@ -561,7 +568,7 @@ function renderAssessMain(){
   qsa("[data-l]", mb).forEach(btn=>btn.onclick=()=>{
     const r = state.maturity[sk] = state.maturity[sk]||{};
     r.level = now===+btn.dataset.l ? null : +btn.dataset.l;
-    save(); renderAssessMain(); refreshHeader();
+    save(); again("assess-main", renderAssessMain); refreshHeader();
   });
   const why = mb.querySelector("textarea");
   why.value = (state.maturity[sk]||{}).rationale||"";
@@ -586,7 +593,7 @@ function renderAssessMain(){
         const r = state.controls[c.key] = state.controls[c.key]||{};
         r.status = (r.status===btn.dataset.v)? null : btn.dataset.v;
         const y = scrollY;
-        save(); renderAssessMain(); renderTree(); refreshHeader(); scrollTo(0,y);
+        save(); again("assess-main", renderAssessMain); renderTree(); refreshHeader(); scrollTo(0,y);
       });
       cv.querySelector("input").addEventListener("input",e=>{ const r = state.controls[c.key] = state.controls[c.key]||{}; r.note=e.target.value; save(); });
       m.appendChild(cv);
@@ -665,7 +672,7 @@ function renderGaps(){
     row.setAttribute("data-prio", r.priority||"Medium");
     qsa("[data-f]", row).forEach(inp=>{
       const pick=inp.tagName==="SELECT";
-      inp.addEventListener(pick?"change":"input", e=>{ setRem(g.c.key, inp.dataset.f, e.target.value); if(pick){ const y=scrollY; renderGaps(); scrollTo(0,y); } });
+      inp.addEventListener(pick?"change":"input", e=>{ setRem(g.c.key, inp.dataset.f, e.target.value); if(pick){ const y=scrollY; again("gap-body", renderGaps); scrollTo(0,y); } });
     });
     body.appendChild(row);
   });
