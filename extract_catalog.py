@@ -6,7 +6,7 @@ BASELINES = {
     "ORB":  ("Operational Resilience Baselines", 296, 339),
     "TPRM": ("Third-Party Risk Management Baselines", 340, 389),
 }
-# domains, sub domains, control areas and controls, as chapter 1 of the document states them
+# domains, subdomains, control areas and controls, as chapter 1 of the document states them
 STATED = {"CRB": (6, 33, 87, 519), "ORB": (8, 17, 35, 146), "TPRM": (13, 43, 78, 211)}
 COUNTS = ("domains", "subdomains", "control_areas", "controls")
 DROP = [

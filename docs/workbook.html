@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CORF Workbook: self assessment against the framework of the Central Bank of Kuwait</title>
+<title>CORF Workbook: self-assessment against the framework of the Central Bank of Kuwait</title>
 <meta name="description" content="The workbook itself: applicability, controls, maturity, results and gaps for the Cyber and Operational Resilience Framework of the Central Bank of Kuwait. What you write stays in this browser.">
 <meta name="author" content="Ali AlEnezi">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
@@ -67,13 +67,13 @@ main.wrap { padding-block: 36px 64px; }
 h1 { font-weight: 600; font-size: clamp(1.375rem, 1.2rem + .8vw, 1.75rem); line-height: 1.3; }
 h2 { font-weight: 600; font-size: 1.1875rem; line-height: 1.4; }
 h3 { font-weight: 600; font-size: 1rem; line-height: 1.5; }
+h1, h2, h3 { text-wrap: balance; }
 .intro { max-width: 74ch; margin-top: 10px; color: var(--soft); text-wrap: pretty; }
 .sheet { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
 .gap-top { margin-top: 24px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .row.ends { justify-content: space-between; }
 .note { padding: 14px 18px; border-radius: 6px; background: var(--hint); color: var(--on-hint); }
-.quiet { color: var(--soft); }
 .notice { max-width: 86ch; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
 
 /* figures in one ruled row */
@@ -170,6 +170,7 @@ textarea { display: block; min-height: 64px; resize: vertical; }
 
 /* gaps */
 .gap-group { margin-top: 28px; }
+.gap-group small { display: block; color: var(--soft); font-weight: 400; font-size: .875rem; }
 .gap { padding: 18px; border: 1px solid var(--line); border-top: 0; }
 .gap-group + .gap { margin-top: 12px; border-top: 1px solid var(--line); }
 .gap[data-prio='High'] { background: var(--bad-pale); }
@@ -181,7 +182,7 @@ textarea { display: block; min-height: 64px; resize: vertical; }
 
 @media (max-width: 1080px) {
   .top .wrap { gap: 0 20px; padding-block: 6px 0; }
-  .tabs { order: 5; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; }
+  .tabs { order: 5; flex: 0 0 calc(100% + 28px); overflow-x: auto; scrollbar-width: none; margin-inline: -14px; }
   .aside { margin-left: auto; }
   .scores { margin-left: 0; order: 3; }
   .domains > div { grid-template-columns: minmax(0, 1fr) 4em; }
@@ -207,7 +208,8 @@ textarea { display: block; min-height: 64px; resize: vertical; }
   .figures b { font-size: 1.375rem; }
   .levels { width: 100%; }
   .levels button { padding-inline: 2px; font-size: .6875rem; }
-  .maturity { padding: 16px 14px; }
+  .maturity { margin-inline: -8px; padding: 16px 8px; }
+  #data .btn { flex: 1 1 100%; }
   .ctrl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .ctrl .answer { grid-template-columns: minmax(0, 1fr); }
   .seg { width: 100%; }
@@ -230,9 +232,10 @@ textarea { display: block; min-height: 64px; resize: vertical; }
   .domains > div { grid-template-columns: 18em minmax(0, 1fr) 3.4em 8em; padding-block: 5px; }
   .domains :is(.bar, .m) { grid-column: auto; grid-row: auto; }
   .figures, .bases > div, .domains > div, .radars > div, .gap { break-inside: avoid; }
-  h1, h2, h3 { break-after: avoid; }
+  h1, h2, h3 { break-after: avoid; break-inside: avoid; }
   .gap-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gap-fields :is(input, select) { min-height: 0; padding: 0; border: 0; appearance: none; }
+  .gap-fields [data-empty] { color: transparent; }
   .bar, .bar > i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 </style>
@@ -263,7 +266,7 @@ textarea { display: block; min-height: 64px; resize: vertical; }
 <main class="wrap">
   <section id="overview">
     <h1>Where you stand against the CORF</h1>
-    <p class="intro">Say what applies to your entity, mark each control, and rate the maturity of each sub domain. The workbook adds the scores up from sub domain to domain to one overall figure, and holds a sub domain below Baseline until all its applicable controls are compliant. Everything stays in this browser.</p>
+    <p class="intro">Say what applies to your entity, mark each control, and rate the maturity of each subdomain. The workbook adds the scores up from subdomain to domain to one overall figure, and holds a subdomain below Baseline until all its applicable controls are compliant. Everything stays in this browser.</p>
     <div class="figures" id="ov-stats"></div>
     <div class="bases" id="ov-baselines"></div>
     <p class="note no-print gap-top" id="ov-progress"></p>
@@ -272,20 +275,20 @@ textarea { display: block; min-height: 64px; resize: vertical; }
 
   <section id="soa" class="hidden">
     <h1>What applies to your entity</h1>
-    <p class="intro">Mark each domain and sub domain as applicable or not, and write the reason where it is not. What does not apply is left out of the scores. The framework asks for this Statement of Applicability by domain and sub domain, not by control: a single control marked not applicable in Assess needs a written reason and the central bank’s approval.</p>
+    <p class="intro">Mark each domain and subdomain as applicable or not, and write the reason where it is not. What does not apply is left out of the scores. The framework asks for this Statement of Applicability by domain and subdomain, not by control: a single control marked not applicable in Assess needs a written reason and the central bank’s approval.</p>
     <div id="soa-body"></div>
   </section>
 
   <section id="assess" class="hidden">
     <div class="assess">
-      <aside class="tree" id="tree" aria-label="Sub domains"></aside>
+      <aside class="tree" id="tree" aria-label="Subdomains"></aside>
       <div class="sheet work" id="assess-main"></div>
     </div>
   </section>
 
   <section id="dashboard" class="hidden">
     <h1>Compliance and maturity</h1>
-    <p class="intro">Compliance is the share of applicable controls marked compliant. Maturity is the level you set for each sub domain, averaged up. What does not apply is left out.</p>
+    <p class="intro">Compliance is the share of applicable controls marked compliant. Maturity is the level you set for each subdomain, averaged up. What does not apply is left out.</p>
     <div class="figures" id="db-stats"></div>
     <div class="sheet gap-top"><h2>Domain by domain</h2><div class="domains" id="db-bars"></div></div>
     <div class="sheet gap-top"><h2>Maturity in each baseline</h2><div class="radars" id="db-radars"></div></div>
@@ -341,7 +344,7 @@ textarea { display: block; min-height: 64px; resize: vertical; }
     <div aria-live="polite">
       <div class="sq-step" data-at="#ov-baselines" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المجموعات الثلاث</span><span data-l="en" lang="en" dir="ltr">The three baselines</span></h2><p><span data-l="ar" lang="ar" dir="rtl">عدد الضوابط في كل مجموعة، ونسبة ما اكتمل منها.</span><span data-l="en" lang="en" dir="ltr">The controls in each baseline, and how much of it is compliant so far.</span></p></div>
       <div class="sq-step" data-at="[data-t=&#x27;soa&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابدأ بما ينطبق</span><span data-l="en" lang="en" dir="ltr">Begin with what applies</span></h2><p><span data-l="ar" lang="ar" dir="rtl">حدد المجالات التي لا تنطبق على جهتك واكتب السبب، فتخرج من الحساب كله.</span><span data-l="en" lang="en" dir="ltr">Mark the domains that do not concern your entity and write why. They drop out of every score.</span></p></div>
-      <div class="sq-step" data-at="[data-t=&#x27;assess&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثم الضوابط</span><span data-l="en" lang="en" dir="ltr">Then the controls</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر مجالا فرعيا، وحدد حالة كل ضابط ودليله، ثم درجة النضج.</span><span data-l="en" lang="en" dir="ltr">Choose a sub domain, mark each control with its evidence, then rate the maturity.</span></p></div>
+      <div class="sq-step" data-at="[data-t=&#x27;assess&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثم الضوابط</span><span data-l="en" lang="en" dir="ltr">Then the controls</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر مجالا فرعيا، وحدد حالة كل ضابط ودليله، ثم درجة النضج.</span><span data-l="en" lang="en" dir="ltr">Choose a subdomain, mark each control with its evidence, then rate the maturity.</span></p></div>
       <div class="sq-step" data-at="[data-t=&#x27;dashboard&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النتيجة</span><span data-l="en" lang="en" dir="ltr">The result</span></h2><p><span data-l="ar" lang="ar" dir="rtl">الالتزام والنضج في كل مجال وفي كل مجموعة.</span><span data-l="en" lang="en" dir="ltr">Compliance and maturity by domain and by baseline.</span></p></div>
       <div class="sq-step" data-at="[data-t=&#x27;gaps&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة الفجوات</span><span data-l="en" lang="en" dir="ltr">The plan for the gaps</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل ضابط غير مستوف يظهر هنا، فحدد له أولوية ومسؤولا وتاريخا.</span><span data-l="en" lang="en" dir="ltr">Every control marked non compliant lands here. Give it a priority, an owner and a date.</span></p></div>
       <div class="sq-step" data-at="[data-t=&#x27;data&#x27;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">احفظ نسخة</span><span data-l="en" lang="en" dir="ltr">Keep a copy</span></h2><p><span data-l="ar" lang="ar" dir="rtl">صدر التقييم إلى ملف أو اطبعه، فهو محفوظ في هذا المتصفح وحده.</span><span data-l="en" lang="en" dir="ltr">Export the assessment or print it. It is saved in this browser and nowhere else.</span></p></div>
@@ -378,7 +381,7 @@ function subKey(b,s){ return b.code+"#"+s.num; }
 function eachSub(fn){ baselines().forEach(b=>b.domains.forEach(d=>d.subdomains.forEach(s=>fn(b,d,s)))); }
 function eachControl(fn){ eachSub((b,d,s)=>s.areas.forEach(a=>a.controls.forEach(c=>fn(b,d,s,a,c)))); }
 function subControls(s){ let out=[]; s.areas.forEach(a=>a.controls.forEach(c=>out.push(c))); return out; }
-function plain(name){ return name.replace(/ Baselines$/,"").replace("Third-Party","Third Party"); }
+function plain(name){ return name.replace(/ Baselines$/,""); }
 
 function domApplicable(b,d){ return state.soa[domKey(b,d)] !== "na"; }
 function subApplicable(b,d,s){ return domApplicable(b,d) && state.soa[subKey(b,s)] !== "na"; }
@@ -423,6 +426,7 @@ function fmtMat(v){ return v===null? "Not rated" : "Maturity "+v.toFixed(1); }
 // ---------- header + tabs ----------
 const $ = id => document.getElementById(id);
 const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+const many = (n,one,more) => n===1 ? one : more;
 function qsa(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
 function refreshHeader(){
   $("hdr-comp").textContent = fmtPct(overall("c"));
@@ -449,20 +453,20 @@ function renderOverview(){
   const m = overall("m");
   figures("ov-stats", [
     [CATALOG.counts.controls_extracted, "controls in three baselines"],
-    [assessed, "controls marked so far"],
+    [assessed, many(assessed,"control marked so far","controls marked so far")],
     [fmtPct(overall("c")), "overall compliance"],
     [m===null? "-" : m.toFixed(1)+" / 5", "overall maturity"],
   ]);
   $("ov-baselines").innerHTML = baselines().map(b=>{
     const comp = overDomains([b], domainCompliance);
     return `<div><h2>${plain(b.name)}</h2>
-      <p>${b.counts.controls} controls in ${b.counts.domains} domains and ${b.counts.subdomains} sub domains</p>
+      <p>${b.counts.controls} controls in ${b.counts.domains} domains and ${b.counts.subdomains} subdomains</p>
       <div class="bar"><i style="width:${comp===null?0:Math.round(comp*100)}%"></i></div>
       <p>Compliance ${fmtPct(comp)}</p></div>`;
   }).join("");
   $("ov-progress").textContent = assessed
-    ? `You have marked ${assessed} of ${total} controls. The rest are in Assess, sub domain by sub domain.`
-    : "Begin with Applicability, then go through Assess sub domain by sub domain.";
+    ? `You have marked ${assessed} of ${total} controls. The rest are in Assess, subdomain by subdomain.`
+    : "Begin with Applicability, then go through Assess subdomain by subdomain.";
   refreshHeader();
 }
 
@@ -480,7 +484,7 @@ function renderSoa(){
       d.subdomains.forEach(s=>{
         const sk = subKey(b,s);
         const srow = el("div","soa-row");
-        srow.appendChild(el("div","name", `${s.num} ${s.name}<small>${subControls(s).length} controls</small>`));
+        srow.appendChild(el("div","name", `${s.num} ${s.name}<small>${subControls(s).length} ${many(subControls(s).length,"control","controls")}</small>`));
         srow.appendChild(seg(sk, s.name));
         if(state.soa[sk]==="na"){
           const j = el("div","just", `<textarea aria-label="Why ${s.num} does not apply" placeholder="Why it does not apply. The central bank asks for the reason."></textarea>`);
@@ -539,18 +543,18 @@ function renderTree(){
 }
 function renderAssessMain(){
   const m = $("assess-main");
-  if(!current){ m.innerHTML='<h1>Choose a sub domain</h1><p class="intro">Pick one from the list and its controls open here. The bar under each name shows how much of it is compliant, and the figure beside it how many controls you have marked.</p>'; return; }
+  if(!current){ m.innerHTML='<h1>Choose a subdomain</h1><p class="intro">Pick one from the list and its controls open here. The bar under each name shows how much of it is compliant, and the figure beside it how many controls you have marked.</p>'; return; }
   const {b,d,s} = current;
   const comp = subCompliance(b,d,s);
   const {done,total} = subAssessedCount(s);
   const sk = subKey(b,s);
   m.innerHTML = `<div class="head"><div><p class="where">${plain(b.name)}, ${d.name}</p><h1>${s.num} ${s.name}</h1></div>
-    <p class="state">Compliance ${fmtPct(comp)}<br>${done} of ${total} controls marked</p></div>`;
-  if(!subApplicable(b,d,s)) m.appendChild(el("p","note gap-top","This sub domain is marked as not applicable, so it is left out of the scores. Change that in Applicability if you want to assess it."));
+    <p class="state">Compliance ${fmtPct(comp)}<br>${done} of ${total} ${many(total,"control","controls")} marked</p></div>`;
+  if(!subApplicable(b,d,s)) m.appendChild(el("p","note gap-top","This subdomain is marked as not applicable, so it is left out of the scores. Change that in Applicability if you want to assess it."));
 
   // maturity
   const max = maxMaturity(b,d,s), now = subMaturity(b,d,s);
-  const mb = el("div","maturity", `<h2>Maturity of this sub domain</h2>
+  const mb = el("div","maturity", `<h2>Maturity of this subdomain</h2>
     <p>${max<3 ? "Levels 3 to 5 open when every applicable control is compliant." : "Every applicable control is compliant, so all five levels are open."}</p>
     <div class="levels" role="group" aria-label="Maturity level">${[1,2,3,4,5].map(l=>`<button type="button" data-l="${l}" aria-pressed="${now===l}" ${l>max?"disabled":""}><b>${l}</b>${MLABEL[l]}</button>`).join("")}</div>
     <textarea aria-label="Reason for the level" placeholder="Why this level, and what supports it"></textarea>`);
@@ -598,8 +602,8 @@ function renderDashboard(){
   figures("db-stats", [
     [fmtPct(overall("c")),"overall compliance"],
     [om===null?"-":om.toFixed(1)+" / 5","overall maturity"],
-    [compC,"controls compliant"],
-    [ncC,"controls non compliant"],
+    [compC,many(compC,"control compliant","controls compliant")],
+    [ncC,many(ncC,"control non compliant","controls non compliant")],
   ]);
   $("db-bars").innerHTML = baselines().map(b=>b.domains.filter(d=>domApplicable(b,d)).map(d=>{
     const c=domainCompliance(b,d);
@@ -641,21 +645,21 @@ function renderGaps(){
   const gaps=gapList();
   const count=fn=>gaps.filter(g=>fn(rem(g.c.key))).length;
   const high=count(r=>r.priority==="High"), done=count(r=>r.status==="Done");
-  figures("gap-stats", [[gaps.length-done,"gaps still to close"],[high,"high priority"],[gaps.length-high,"medium or low"],[gaps.length?Math.round(done/gaps.length*100)+"%":"-","closed"]]);
+  figures("gap-stats", [[gaps.length-done,many(gaps.length-done,"gap still to close","gaps still to close")],[high,"high priority"],[gaps.length-high,"medium or low"],[gaps.length?Math.round(done/gaps.length*100)+"%":"-","closed"]]);
   const body=$("gap-body"); body.innerHTML="";
   $("btn-gapcsv").disabled=!gaps.length;
   if(!gaps.length){ body.appendChild(el("p","intro","No control is marked non compliant yet. When you mark one in Assess it appears here.")); return; }
   let curKey="";
   gaps.forEach(g=>{
     const gk=subKey(g.b,g.s);
-    if(gk!==curKey){ curKey=gk; body.appendChild(el("h3","gap-group",`${g.s.num} ${g.s.name} <span class="quiet">${plain(g.b.name)}</span>`)); }
+    if(gk!==curKey){ curKey=gk; body.appendChild(el("h3","gap-group",`${g.s.num} ${g.s.name}<small>${plain(g.b.name)}</small>`)); }
     const r=rem(g.c.key);
     const row=el("div","gap",`<b>${g.c.id}</b><p>${escapeHtml(g.c.text)}</p>
       <div class="gap-fields">
         <label>Priority<select data-f="priority">${optionsHtml(PRIOS, r.priority||"Medium")}</select></label>
         <label>Status<select data-f="status">${optionsHtml(RSTATUS, r.status||"Open")}</select></label>
         <label>Owner<input data-f="owner" type="text" value="${escapeAttr(r.owner||"")}"></label>
-        <label>Date<input data-f="target" type="date" value="${escapeAttr(r.target||"")}"></label>
+        <label>Date<input data-f="target" type="date" value="${escapeAttr(r.target||"")}"${r.target?"":" data-empty"}></label>
         <label class="wide">What will be done<input data-f="action" type="text" value="${escapeAttr(r.action||"")}"></label>
       </div>`);
     row.setAttribute("data-prio", r.priority||"Medium");
@@ -673,7 +677,7 @@ function csvCell(v){
 }
 function download(text,type,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
 $("btn-gapcsv").onclick=()=>{
-  const rows=[["Baseline","Domain","Sub domain","Control ID","Control","Priority","Status","Owner","Target","Action"]];
+  const rows=[["Baseline","Domain","Subdomain","Control ID","Control","Priority","Status","Owner","Target","Action"]];
   gapList().forEach(g=>{ const r=rem(g.c.key); rows.push([g.b.code,g.d.name,g.s.num+" "+g.s.name,g.c.id,g.c.text,r.priority||"Medium",r.status||"Open",r.owner||"",r.target||"",r.action||""]); });
   download(rows.map(row=>row.map(csvCell).join(",")).join("\n"),"text/csv","corf-remediation-plan.csv");
 };
@@ -683,7 +687,7 @@ function renderData(){
   let assessed=0,total=0; eachControl((b,d,s,a,c)=>{ total++; if(statusOf(c))assessed++; });
   const na = Object.keys(state.soa).filter(k=>state.soa[k]==="na"&&!k.includes("::")).length;
   $("data-summary").innerHTML = `<h2>What is saved here now</h2>
-    <p class="intro">${assessed} of ${total} controls marked. Domains and sub domains left out: ${na}. ${state.meta.updated? "Last saved "+new Date(state.meta.updated).toLocaleString()+"." : "Nothing has been saved yet."}</p>`;
+    <p class="intro">${assessed} of ${total} controls marked. Domains and subdomains left out: ${na}. ${state.meta.updated? "Last saved "+new Date(state.meta.updated).toLocaleString()+"." : "Nothing has been saved yet."}</p>`;
 }
 $("btn-export").onclick=()=>download(JSON.stringify({framework:"CORF",version:CATALOG.version,exported:new Date().toISOString(),assessment:state},null,2),"application/json","corf-assessment.json");
 $("imp").onchange=(e)=>{
