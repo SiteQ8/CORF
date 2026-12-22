@@ -1933,7 +1933,7 @@
           },
           {
            "id": "5.13.2.4",
-           "text": "Exceptions or delays in patch deployments shall be formally justified, documented, approved by relevant stakeholders, and report to Executive/ Senior Management. Red Teaming and Adversarial Simulations",
+           "text": "Exceptions or delays in patch deployments shall be formally justified, documented, approved by relevant stakeholders, and report to Executive/ Senior Management.",
            "key": "CRB:5.13.2.4"
           },
           {
@@ -4554,8 +4554,19 @@
          "controls": [
           {
            "id": "3.2.2.1",
-           "text": "Regulated entities shall implement a structured approach to risk governance using the Three Lines of Defense model:",
+           "text": "Regulated entities shall implement a structured approach to risk governance using the Three Lines of Defense model: [first line, the business units and operational teams that deal with the third party; second line, Risk, Compliance and Legal; third line, Internal Audit]",
            "key": "TPRM:3.2.2.1"
+          }
+         ]
+        },
+        {
+         "num": "3.2.3",
+         "name": "Documentation and Communication",
+         "controls": [
+          {
+           "id": "3.2.3.1",
+           "text": "Regulated entities shall clearly document roles and responsibilities in TPRM policies, procedures, and charters. Ensure that all stakeholders are informed of their duties and are trained to fulfil them effectively.",
+           "key": "TPRM:3.2.3.1"
           }
          ]
         }
@@ -4722,7 +4733,7 @@
           },
           {
            "id": "3.4.2.3",
-           "text": "All approvals, reviews, and updates to the TPRM policy, strategy, and risk assessments shall be documented. The review process shall ensure continued alignment with applicable regulatory guidelines and leading industry standards. Chapter 6",
+           "text": "All approvals, reviews, and updates to the TPRM policy, strategy, and risk assessments shall be documented. The review process shall ensure continued alignment with applicable regulatory guidelines and leading industry standards.",
            "key": "TPRM:3.4.2.3"
           }
          ]
@@ -6340,8 +6351,8 @@
    "counts": {
     "domains": 13,
     "subdomains": 43,
-    "control_areas": 77,
-    "controls": 210
+    "control_areas": 78,
+    "controls": 211
    },
    "official_counts": {
     "domains": 13,
@@ -6352,7 +6363,7 @@
   }
  ],
  "counts": {
-  "controls_extracted": 874,
+  "controls_extracted": 875,
   "controls_official": 876,
   "domains": 25,
   "subdomains": 93

@@ -19,8 +19,8 @@ Open it at **https://siteq8.github.io/CORF/**, or go straight to the [workbook](
 
 Visit the site, or clone the repository and open `docs/workbook.html`. There is nothing to install. Then work through the tabs in this order:
 
-1. **Applicability.** Mark each domain and sub domain as applicable or not, and write the reason for anything you leave out. This is the framework's Statement of Applicability. What is left out does not count in any score.
-2. **Assess, the controls.** Choose a sub domain and mark its controls compliant, non compliant or not applicable, with the evidence beside each one.
+1. **Applicability.** Mark each domain and sub domain as applicable or not, and write the reason for anything you leave out. This is the framework's Statement of Applicability, which works by domain and sub domain, not by control. What is left out does not count in any score.
+2. **Assess, the controls.** Choose a sub domain and mark its controls compliant, non compliant or not applicable, with the evidence beside each one. The framework accepts a control as not applicable only with a written reason and the central bank's approval (section 5.2.1).
 3. **Assess, the maturity.** Choose a level from one to five for the sub domain and write why. Levels three to five stay locked until every applicable control is compliant.
 4. **Dashboard.** Overall compliance and maturity, a bar for each domain and a radar for each baseline.
 5. **Gaps.** Every control marked non compliant, with a priority, an owner, a date and a status. The plan downloads as CSV.
@@ -39,10 +39,10 @@ The workbook saves in the browser's own storage. It has no server, no account an
 | --- | --- | --- | --- | --- | --- |
 | Cyber Resilience Baselines | CRB | 6 | 33 | 516 | 519 |
 | Operational Resilience Baselines | ORB | 8 | 17 | 148 | 146 |
-| Third Party Risk Management Baselines | TPRM | 13 | 43 | 210 | 211 |
-| **Total** | | **27** | **93** | **874** | **876** |
+| Third Party Risk Management Baselines | TPRM | 13 | 43 | 211 | 211 |
+| **Total** | | **27** | **93** | **875** | **876** |
 
-The summary at the head of the document states 876 controls, while its pages number 875. The workbook holds all of these but one: control 3.2.3.1 of the third party baseline, on page 350, which the script did not pick up. Two operational domains, third party resilience and cyber resilience, have no controls of their own and point to the other two baselines.
+Chapter 1 of the document states a count for each baseline and no total, so 876 is their sum. The pages themselves number 875 controls, and the workbook holds all of them. In the same way the chapter states 87 control areas for the cyber baseline where 86 carry a number: the other is Red Teaming and Adversarial Simulations, a heading without one over controls 5.13.2.5 to 5.13.2.11. Two operational domains, third party resilience and cyber resilience, have no controls of their own and point to the other two baselines.
 
 The list is in `docs/corf-catalog.json`: baselines, domains, sub domains, control areas and the text of each control. Numbers repeat from one baseline to the next, so every control also has a key such as `CRB:8.4.1.2`.
 
@@ -67,7 +67,7 @@ python3 build.py
 
 - It is not the central bank's own toolkit, and it does not replace an assessor the bank has approved.
 - It does not work out the supervisory tier, which the bank sets from an entity's inherent risk.
-- The control text was read from the PDF by a script. Check it against the [official document](https://www.cbk.gov.kw/en/images/corf-170113_v10_tcm10-170113.pdf) before formal use.
+- The control text was read from the PDF by a script, and in one control, 3.2.2.1 of the third party baseline, the three lines of defense are given in short between square brackets. Check it against the [official document](https://www.cbk.gov.kw/en/images/corf-170113_v10_tcm10-170113.pdf) before formal use.
 - It is in English only. For Arabic, and for what matches each control area in ISO 27001, PCI DSS and SWIFT, use [Sadu](https://sadu.3li.info/), the register of the framework that is kept up to date.
 
 <!-- about -->

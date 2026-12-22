@@ -8,6 +8,9 @@
 - A maturity level above Ad hoc no longer counts once one of its controls is marked non compliant.
 - Domains carry the numbers of the document, so 8.1 stands under 8. The radars have their numbers and a list of the domains.
 - Notes that hold HTML are shown as text.
+- Control 3.2.3.1 of the third party baseline is in the list, which now holds all 875 controls the document numbers. A saved assessment keeps its marks, and sub domain 3.2 has one more control to mark.
+- Two texts had picked up the heading of what follows them (5.13.2.4 of the cyber baseline and 3.4.2.3 of the third party one), and 3.2.2.1 had lost its three lines of defense.
+- `extract_catalog.py` no longer takes the numbered lines inside a control for new domains, and writes the keys and counts the workbook reads.
 
 ## v0.2.0
 
