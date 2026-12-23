@@ -1,23 +1,20 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="CORF Workbook">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> CORF Workbook
 
-# CORF Workbook
+<!-- film -->
+![Ten seconds of the workbook: the last two controls of email security are met, level 3 can be chosen, and the result of the whole bank follows](docs/about/flow.gif)
 
-A workbook for assessing a bank against the Cyber and Operational Resilience Framework of the Central Bank of Kuwait (CORF), version 1.0 of December 2025. It is one HTML file that runs in the browser, online or off. It holds the text of each control, works out compliance and maturity from what you mark, and keeps everything on your machine.
+A CORF self-assessment workbook with the text of the controls. It works out compliance and maturity for you.
 
-Open it at **https://siteq8.github.io/CORF/**, or go straight to the [workbook](https://siteq8.github.io/CORF/workbook.html).
+**[Open it](https://siteq8.github.io/CORF/)** | [How it works](https://siteq8.github.io/CORF/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The workbook on one subdomain, with its maturity level and its controls](docs/about/shot-en.webp)
+CORF is the Cyber and Operational Resilience Framework that the Central Bank of Kuwait issued in December 2025, and the workbook follows version 1.0. It is one HTML file that runs in the browser, online or off, and what you write stays on your machine. Go straight to the [workbook](https://siteq8.github.io/CORF/workbook.html), or try one subdomain on the front page first.
+
+For a first idea in thirty questions, use [CBK CORF Toolkit](https://siteq8.github.io/cbk-corf-toolkit/). To assess more than one bank and keep them apart, use [CORF Compliance Tool](https://github.com/SiteQ8/corf-compliance-tool).
 
 ## Use it
 
-Visit the site, or clone the repository and open `docs/workbook.html`. There is nothing to install. Then work through the tabs in this order:
+There is nothing to install. On the site, or in a clone of the repository, open `docs/workbook.html` and work through the tabs in this order:
 
 1. **Applicability.** Mark each domain and subdomain as applicable or not, and write the reason for anything you leave out. This is the framework's Statement of Applicability, which works by domain and subdomain, not by control. What is left out does not count in any score.
 2. **Assess, the controls.** Choose a subdomain and mark its controls compliant, non compliant or not applicable, with the evidence beside each one. The framework accepts a control as not applicable only with a written reason and the central bank's approval (section 5.2.1).
@@ -30,7 +27,7 @@ The workbook saves in the browser's own storage. It has no server, no account an
 
 ## How the scores add up
 
-- **Compliance** of a subdomain is the share of its applicable controls marked compliant. A control you have not marked yet counts as not compliant. A domain is the average of its subdomains, and the overall score is the average of the domains.
+- **Compliance** of a subdomain is the share of its applicable controls marked compliant. A control you have not marked yet counts as not compliant. A domain is the average of its subdomains, and the overall score is the average of the domains. So the two controls under Sub-Contracting weigh as much in the total as the 248 under Technology and Operations, and the result is best read by domain.
 - **Maturity** is the level you set for each subdomain: 1 Initial, 2 Ad hoc, 3 Baseline, 4 Advanced, 5 Innovative. It is averaged in the same way. Baseline and above need full compliance in that subdomain.
 
 ## The controls
@@ -62,6 +59,7 @@ python3 build.py
 | `docs/workbook.html` | The workbook, in one file |
 | `docs/corf-catalog.json` | The list of controls |
 | `_workbook_template.html` | The source of the workbook |
+| `test/workbook.test.mjs` | The rules of the scores and the count of the controls, checked with `node --test` |
 
 ## What it does not do
 
@@ -71,41 +69,31 @@ python3 build.py
 - It is in English only. For Arabic, and for what matches each control area in ISO 27001, PCI DSS and SWIFT, use [Sadu](https://sadu.3li.info/), the register of the framework that is kept up to date.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-CORF Workbook is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Appendix F of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), goes through this framework one baseline at a time, and asks a bank to keep the evidence, the owner, the level and the plan for every area in one register. This workbook can be that register.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A script reads the controls out of the central bank’s own document. If the bank revises it, the difference between the two lists shows which paragraphs of the book to change. It adds:
-
-- The rule that ties maturity to compliance, with no Baseline level until every control is met (chapter 4, Laws, Regulations, and Standards)
-- A full exercise on one subdomain, from the statement of applicability to the plan for its gaps (chapter 17, Financial Services Security)
-- What the central bank asks for in continuity and recovery, control by control (chapter 23, Cyber Resilience and National Strategy)
-
-The [About page](https://siteq8.github.io/CORF/about/) shows where each of these lands in the book.
+CORF Workbook is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+دفتر عمل يفتح في المتصفح وفيه نص ضوابط إطار المرونة السيبرانية، ويحسب لك الالتزام والنضج.
 
-دفتر عمل تقيس به البنوك التزامها بإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، فيه كل ضابط بنصه الإنجليزي، وتحسب فيه نسبة الالتزام ودرجة النضج مما تسجله.
+**[افتحها](https://siteq8.github.io/CORF/)** | [شرحها](https://siteq8.github.io/CORF/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+فصل الحوكمة من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) يشرح هذا الإطار ومستويات نضجه الخمسة، فابدأ به إن كان الإطار جديدا عليك، وإذا أصدر البنك نسخة أخرى أعدت استخراج الضوابط منها ثم راجعت الفصل عليها.
 
-يستخرج برنامج نص الضوابط من وثيقة البنك المركزي نفسها، فإذا عدلها البنك أظهرت المقارنة بين النسختين أي فقرات الكتاب تحتاج إلى تعديل.
-
-- تمرين كامل على مجال فرعي واحد، يبدأ ببيان قابلية التطبيق وينتهي بخطة لسد الفجوات (الفصل 3، إدارة المخاطر)
-- القاعدة التي تربط النضج بالالتزام، فلا يبلغ المجال الفرعي المستوى الأساسي قبل أن تكتمل ضوابطه (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ضوابط البنك المركزي في الاستمرارية والتعافي بنصها (الفصل 16، استمرارية الأعمال والتعافي من الكوارث)
-
-في [صفحة عن الأداة](https://siteq8.github.io/CORF/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;CORF Workbook من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

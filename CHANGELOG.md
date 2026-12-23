@@ -3,7 +3,8 @@
 ## December 2026
 
 - New front page with one subdomain to try, a notice on the first visit and a tour. The workbook has a tour of its own.
-- New look for the workbook, on a phone as well as a desk.
+- New look for the front page and the workbook, on a phone as well as a desk: white sheets on a pale ground, and one green for what is met and what is chosen. Levels that are still closed are shaded.
+- A page about how it works, with ten seconds of the workbook in use.
 - Printing gives the overview, the dashboard and the gaps, whatever tab is open. It used to print the open tab only.
 - With the keyboard you stay on the button you pressed. Every mark used to send you back to the top of the page.
 - `node --test` checks the rules of the scores and the count of the controls.
